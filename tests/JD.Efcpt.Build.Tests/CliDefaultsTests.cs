@@ -102,7 +102,9 @@ public sealed class CliDefaultsTests
         using var p = Setup();
         var v = Props(p, "", "EfcptCliDefaults", "EfcptGeneratedDir","EfcptApplyMsBuildOverrides", "_EfcptTemplateStageDir");
         Assert.Equal("true", v["EfcptCliDefaults"]);
-        Assert.Equal(Norm(p.Dir) + "/", Norm(v["EfcptGeneratedDir"]));
+        // Suffix compare: macOS resolves /var -> /private/var, so the full path can differ.
+        Assert.EndsWith("/CliDefaultsApp/", Norm(v["EfcptGeneratedDir"]));
+        Assert.DoesNotContain("obj/efcpt", Norm(v["EfcptGeneratedDir"]));
         Assert.Equal("false", v["EfcptApplyMsBuildOverrides"]);
         // Templates must keep staging under obj/ - never in <project>\CodeTemplates.
         Assert.EndsWith(StockGeneratedDir, Norm(v["_EfcptTemplateStageDir"]));
