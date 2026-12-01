@@ -19,6 +19,7 @@
   <PropertyGroup>
     <_EfcptCliOutputRelocated Condition="'$(EfcptCliDefaults)'=='true' and '$(EfcptMermaidOnly)'!='true' and '$(EfcptSplitOutputs)'!='true' and '$(EfcptGeneratedDir)'=='$(_EfcptGeneratedDirDefault)'">true</_EfcptCliOutputRelocated>
     <EfcptGeneratedDir Condition="'$(_EfcptCliOutputRelocated)'=='true'">$(MSBuildProjectDirectory)\</EfcptGeneratedDir>
+    <EfcptDetectGeneratedFileChanges Condition="'$(_EfcptCliOutputRelocated)'=='true'">false</EfcptDetectGeneratedFileChanges>
     <_EfcptTemplateStageDir Condition="'$(_EfcptCliOutputRelocated)'=='true'">$(_EfcptGeneratedDirDefault)</_EfcptTemplateStageDir>
     <_EfcptTemplateStageDir Condition="'$(_EfcptTemplateStageDir)'==''">$(EfcptGeneratedDir)</_EfcptTemplateStageDir>
     <_EfcptCliOverridesDefaulted Condition="'$(EfcptCliDefaults)'=='true' and '$(EfcptMermaidOnly)'!='true' and '$(EfcptApplyMsBuildOverrides)'==''">true</_EfcptCliOverridesDefaulted>

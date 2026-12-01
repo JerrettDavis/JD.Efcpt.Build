@@ -80,6 +80,9 @@ public static class SharedPropertyGroups
         group.Property("_EfcptCliOutputRelocated", "true",
             "'$(EfcptCliDefaults)'=='true' and '$(EfcptMermaidOnly)'!='true' and '$(EfcptSplitOutputs)'!='true' and '$(EfcptGeneratedDir)'=='$(_EfcptGeneratedDirDefault)'");
         group.Property("EfcptGeneratedDir", "$(MSBuildProjectDirectory)\\", "'$(_EfcptCliOutputRelocated)'=='true'");
+        // Generated-file change detection hashes *.g.cs under the output dir; with the project dir as output
+        // that would include obj/ and bin/ files that change every build and force endless regeneration.
+        group.Property("EfcptDetectGeneratedFileChanges", "false", "'$(_EfcptCliOutputRelocated)'=='true'");
         // Templates must keep staging under obj/: staging deletes and recreates <dir>\CodeTemplates.
         group.Property("_EfcptTemplateStageDir", "$(_EfcptGeneratedDirDefault)", "'$(_EfcptCliOutputRelocated)'=='true'");
         group.Property("_EfcptTemplateStageDir", "$(EfcptGeneratedDir)", "'$(_EfcptTemplateStageDir)'==''");

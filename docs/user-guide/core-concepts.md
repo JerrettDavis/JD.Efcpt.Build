@@ -111,7 +111,7 @@ The pipeline consists of seven stages that run before C# compilation:
 - Locates the `efcpt` CLI using the configured tool mode
 - Executes `efcpt` with the DACPAC or connection string
 - Generates DbContext and entity classes
-- Renames generated files from `.cs` to `.g.cs`
+- Renames generated files from `.cs` to `.g.cs` (legacy layout only; skipped under `EfcptCliDefaults`)
 - Updates the fingerprint file
 
 **Tool Resolution Strategies**:
@@ -125,7 +125,7 @@ The pipeline consists of seven stages that run before C# compilation:
 **Purpose**: Include generated files in compilation.
 
 **What it does**:
-- Adds all `.g.cs` files from `obj/efcpt/Generated/` to the `Compile` item group
+- Adds all `.g.cs` files from `obj/efcpt/Generated/` to the `Compile` item group (legacy layout). Under `EfcptCliDefaults` the SDK's normal globbing covers the generated `.cs` files, and files written by the generating build are added once
 - Ensures generated code is compiled into your assembly
 
 ## Fingerprinting
@@ -260,7 +260,10 @@ The package discovers SQL Projects by:
 
 ## Generated File Naming
 
-Generated files use the `.g.cs` suffix by convention:
+> This section describes the legacy layout (`EfcptCliDefaults=false`). By default generated files keep the
+> plain `.cs` names the `efcpt` CLI writes and live in your project folder.
+
+With `EfcptCliDefaults=false`, generated files use the `.g.cs` suffix by convention:
 
 - `ApplicationDbContext.g.cs` - The generated DbContext
 - `User.g.cs` - Entity class for the Users table

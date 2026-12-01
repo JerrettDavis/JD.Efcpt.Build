@@ -16,7 +16,7 @@ These targets are executed as part of the build pipeline:
 | `EfcptComputeFingerprint` | Detects if regeneration needed | After overrides |
 | `EfcptGenerateModels` | Runs `efcpt` CLI | When fingerprint changes, and `EfcptMermaidOnly != 'true'` |
 | `EfcptGenerateMermaid` | Runs `efcpt` CLI with Mermaid-only overrides; moves the `.md`, deletes `.g.cs` leftovers | When fingerprint changes, replaces `EfcptGenerateModels` when `EfcptMermaidOnly=true` |
-| `EfcptAddToCompile` | Adds `.g.cs` files to compilation | Before C# compile, skipped when `EfcptMermaidOnly=true` |
+| `EfcptAddToCompile` | Adds `.g.cs` files to compilation (legacy layout; with `EfcptCliDefaults` generated `.cs` files are added by `_EfcptIncludeCliGeneratedFiles`) | Before C# compile, skipped when `EfcptMermaidOnly=true` |
 | `_EfcptApplyMermaidOnlyOverrides` | Forces `generate-mermaid-diagram=true` and `type=dbcontext` on the staged config | Before `EfcptApplyConfigOverrides`, only when `EfcptMermaidOnly=true` |
 
 ## MSBuild Tasks
@@ -178,7 +178,7 @@ Executes EF Core Power Tools CLI to generate EF Core models.
 
 ### RenameGeneratedFiles
 
-Renames generated `.cs` files to `.g.cs`.
+Renames generated `.cs` files to `.g.cs`. Skipped when `EfcptCliDefaults` relocates output to the project directory.
 
 **Parameters:**
 
@@ -282,7 +282,7 @@ Applies MSBuild property overrides to the staged `efcpt-config.json` file. This 
 | `EfcptRenaming` | `efcpt.renaming.json` | Renaming rules file |
 | `EfcptTemplateDir` | `Template` | T4 template directory |
 | `EfcptOutput` | `$(BaseIntermediateOutputPath)efcpt\` | Intermediate staging directory |
-| `EfcptGeneratedDir` | `$(EfcptOutput)Generated\` | Generated code output directory |
+| `EfcptGeneratedDir` | `$(MSBuildProjectDirectory)\` (`$(EfcptOutput)Generated\` when `EfcptCliDefaults=false`) | Generated code output directory |
 
 ### Connection String Properties
 
@@ -869,7 +869,7 @@ These properties override values in `efcpt-config.json` without editing the JSON
 
 | File | Location | Description |
 |------|----------|-------------|
-| `*.g.cs` | `$(EfcptGeneratedDir)` | Generated DbContext and entity classes |
+| `*.cs` / `*.g.cs` | `$(EfcptGeneratedDir)` | Generated DbContext and entity classes (`.g.cs` only with `EfcptCliDefaults=false`) |
 | `fingerprint.txt` | `$(EfcptOutput)` | Cached fingerprint for incremental builds |
 | `.efcpt.stamp` | `$(EfcptOutput)` | Generation timestamp |
 

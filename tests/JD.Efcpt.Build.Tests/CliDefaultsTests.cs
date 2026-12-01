@@ -124,6 +124,16 @@ public sealed class CliDefaultsTests
         Assert.Equal("", v["_EfcptCliOutputRelocated"]);
     }
 
+    [Fact]
+    public void CliDefaults_disables_generated_file_change_detection_that_would_hash_obj_and_bin()
+    {
+        using var p = Setup("<EfcptDetectGeneratedFileChanges>true</EfcptDetectGeneratedFileChanges>");
+        Assert.Equal("false", Props(p, "", "EfcptDetectGeneratedFileChanges", "EfcptCliDefaults")["EfcptDetectGeneratedFileChanges"]);
+
+        using var legacy = Setup("<EfcptCliDefaults>false</EfcptCliDefaults><EfcptDetectGeneratedFileChanges>true</EfcptDetectGeneratedFileChanges>");
+        Assert.Equal("true", Props(legacy, "", "EfcptDetectGeneratedFileChanges", "EfcptCliDefaults")["EfcptDetectGeneratedFileChanges"]);
+    }
+
     [Theory]
     [InlineData("<EfcptMermaidOnly>true</EfcptMermaidOnly>")]
     [InlineData("<EfcptSplitOutputs>true</EfcptSplitOutputs>")]
