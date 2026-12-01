@@ -35,6 +35,13 @@ Set these properties in your `.csproj` file or `Directory.Build.props`.
 | `EfcptFingerprintFile` | `$(EfcptOutput)fingerprint.txt` | Fingerprint cache location |
 | `EfcptStampFile` | `$(EfcptOutput).efcpt.stamp` | Generation stamp file |
 
+### CLI Defaults
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `EfcptCliDefaults` | `true` | Behave like the `efcpt` CLI - generate plain `.cs` files into the project directory and default `EfcptApplyMsBuildOverrides` to `false`. Set `false` for the legacy `obj/efcpt/Generated/*.g.cs` layout. Explicit `EfcptGeneratedDir` / `EfcptApplyMsBuildOverrides` values still win. See [efcpt CLI Defaults](cli-defaults.md). |
+| `EfcptApplyMsBuildOverrides` | `false` (`true` when `EfcptCliDefaults=false`) | Apply the `EfcptConfig*` MSBuild properties on top of `efcpt-config.json`. |
+
 ### Mermaid-Only Properties
 
 These control the diagram-only generation mode requested in [#246](https://github.com/JerrettDavis/JD.Efcpt.Build/issues/246). When `EfcptMermaidOnly=true`, the regular `EfcptGenerateModels` + `EfcptAddToCompile` pipeline is skipped and `EfcptGenerateMermaid` runs in its place. See [Mermaid-only generation](mermaid-only.md) for the full guide.

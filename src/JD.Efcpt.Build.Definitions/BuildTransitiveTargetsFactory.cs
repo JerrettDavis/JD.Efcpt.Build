@@ -26,6 +26,7 @@ public static class BuildTransitiveTargetsFactory
                 t.PropertyGroup(null, SharedPropertyGroups.ConfigureNullableReferenceTypes);
                 t.PropertyGroup(null, SharedPropertyGroups.ConfigureTaskAssemblyResolution);
                 t.PropertyGroup(null, SharedPropertyGroups.ConfigureDesignTimeBuildGuard);
+                t.PropertyGroup(null, SharedPropertyGroups.ConfigureCliDefaults);
 
                 // Design-Time Build Guard: diagnostic only. The actual skip happens via the
                 // EfcptEnabled override above (ConfigureDesignTimeBuildGuard).
@@ -365,7 +366,7 @@ public static class BuildTransitiveTargetsFactory
                         task.Param("ConfigPath", "$(_EfcptResolvedConfig)");
                         task.Param("RenamingPath", "$(_EfcptResolvedRenaming)");
                         task.Param("TemplateDir", "$(_EfcptResolvedTemplateDir)");
-                        task.Param("TemplateOutputDir", "$(EfcptGeneratedDir)");
+                        task.Param("TemplateOutputDir", "$(_EfcptTemplateStageDir)");
                         task.Param("TargetFramework", "$(TargetFramework)");
                         task.Param("LogVerbosity", "$(EfcptLogVerbosity)");
                         task.OutputProperty("StagedConfigPath", "_EfcptStagedConfig");
@@ -523,6 +524,12 @@ public static class BuildTransitiveTargetsFactory
                     target.Inputs("$(_EfcptDacpacPath);$(_EfcptStagedConfig);$(_EfcptStagedRenaming)");
                     target.Outputs("$(EfcptStampFile)");
                     target.Condition("'$(EfcptEnabled)' == 'true' and '$(_EfcptIsSqlProject)' != 'true' and '$(EfcptMermaidOnly)' != 'true' and ('$(_EfcptFingerprintChanged)' == 'true' or !Exists('$(EfcptStampFile)') or '$(EfcptForceRegenerate)' == 'true')");
+                    // EfcptCliDefaults (#276): remember when generation started so only files written by
+                    // this run are (re)added to Compile (see _EfcptIncludeCliGeneratedFiles).
+                    target.PropertyGroup("'$(_EfcptCliOutputRelocated)' == 'true'", group =>
+                    {
+                        group.Property("_EfcptGenStartTicks", "$([System.DateTime]::Now.AddSeconds(-1).Ticks)");
+                    });
                     target.Task("MakeDir", task =>
                     {
                         task.Param("Directories", "$(EfcptGeneratedDir)");
@@ -551,11 +558,13 @@ public static class BuildTransitiveTargetsFactory
                         task.Param("ProjectPath", "$(MSBuildProjectFullPath)");
                         task.Param("LogVerbosity", "$(EfcptLogVerbosity)");
                     });
+                    // EfcptCliDefaults relocates output to the project dir, where renaming would
+                    // rewrite every user .cs file to .g.cs - generated files stay plain .cs (#276).
                     target.Task("RenameGeneratedFiles", task =>
                     {
                         task.Param("GeneratedDir", "$(EfcptGeneratedDir)");
                         task.Param("LogVerbosity", "$(EfcptLogVerbosity)");
-                    });
+                    }, "'$(_EfcptCliOutputRelocated)' != 'true'");
                     target.Task("WriteLinesToFile", task =>
                     {
                         task.Param("File", "$(EfcptStampFile)");
@@ -590,6 +599,12 @@ public static class BuildTransitiveTargetsFactory
                     target.PropertyGroup(null, group =>
                     {
                         group.Property("EfcptMermaidOnly", "true");
+                        // EfcptCliDefaults may already have relocated output to the project dir / turned
+                        // overrides off at evaluation time; Mermaid-only must undo both (#276): its cleanup
+                        // deletes *.g.cs under the output dir and it needs the config overrides applied.
+                        group.Property("EfcptGeneratedDir", "$(_EfcptGeneratedDirDefault)", "'$(_EfcptCliOutputRelocated)' == 'true'");
+                        group.Property("_EfcptCliOutputRelocated", "false");
+                        group.Property("EfcptApplyMsBuildOverrides", "true", "'$(_EfcptCliOverridesDefaulted)' == 'true'");
                     });
                 });
                 t.Target("_EfcptGenerateMermaid", target =>
@@ -632,11 +647,13 @@ public static class BuildTransitiveTargetsFactory
                         task.Param("ProjectPath", "$(MSBuildProjectFullPath)");
                         task.Param("LogVerbosity", "$(EfcptLogVerbosity)");
                     });
+                    // EfcptCliDefaults relocates output to the project dir, where renaming would
+                    // rewrite every user .cs file to .g.cs - generated files stay plain .cs (#276).
                     target.Task("RenameGeneratedFiles", task =>
                     {
                         task.Param("GeneratedDir", "$(EfcptGeneratedDir)");
                         task.Param("LogVerbosity", "$(EfcptLogVerbosity)");
-                    });
+                    }, "'$(_EfcptCliOutputRelocated)' != 'true'");
                     target.ItemGroup(null, group =>
                     {
                         group.Include("_EfcptMermaidOutput", "$(EfcptGeneratedDir)**\\*.md", item => item.Exclude("$(EfcptMermaidOutputDir)**\\*.md"));
@@ -748,7 +765,39 @@ public static class BuildTransitiveTargetsFactory
                     target.ItemGroup(null, group =>
                     {
                         group.Include("Compile", "$(EfcptGeneratedDir)Models\\**\\*.g.cs", null, "'$(EfcptSplitOutputs)' == 'true'");
-                        group.Include("Compile", "$(EfcptGeneratedDir)**\\*.g.cs", null, "'$(EfcptSplitOutputs)' != 'true'");
+                        group.Include("Compile", "$(EfcptGeneratedDir)**\\*.g.cs", null, "'$(EfcptSplitOutputs)' != 'true' and '$(_EfcptCliOutputRelocated)' != 'true'");
+                    });
+                });
+                // EfcptCliDefaults (#276): generated files are plain .cs under the project dir, so the SDK's
+                // default Compile glob already covers them on every build after the first. On the build that
+                // generates them they are not in Compile yet (the glob ran at evaluation time). Add just the
+                // files written by this run that are not already in Compile, so nothing is compiled twice. Scoping to this
+                // run's output keeps user `Compile Remove` entries for older files intact.
+                t.Target("_EfcptIncludeCliGeneratedFiles", target =>
+                {
+                    target.AfterTargets("EfcptAddToCompile");
+                    target.Condition("'$(EfcptEnabled)' == 'true' and '$(_EfcptCliOutputRelocated)' == 'true' and '$(_EfcptGenStartTicks)' != ''");
+                    target.ItemGroup(null, group =>
+                    {
+                        group.Include("_EfcptCliCandidate", "$(EfcptGeneratedDir)**\\*.cs", item => item.Exclude("$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)"));
+                    });
+                    target.ItemGroup(null, group =>
+                    {
+                        group.Include("_EfcptCliNew", "@(_EfcptCliCandidate)", null, "$([System.DateTime]::Parse('%(_EfcptCliCandidate.ModifiedTime)').Ticks) >= $(_EfcptGenStartTicks)");
+                    });
+                    // MSBuild Remove does not match the SDK glob's relative itemspecs against these absolute
+                    // paths, so filter by full path instead: drop files already in Compile, add the rest.
+                    target.ItemGroup(null, group =>
+                    {
+                        group.Include("_EfcptCliExisting", "@(Compile->'%(FullPath)')");
+                    });
+                    target.ItemGroup(null, group =>
+                    {
+                        group.Remove("_EfcptCliNew", "@(_EfcptCliExisting)");
+                    });
+                    target.ItemGroup(null, group =>
+                    {
+                        group.Include("Compile", "@(_EfcptCliNew)");
                     });
                 });
                 t.Target<EfcptIncludeExternalDataTarget>( target =>

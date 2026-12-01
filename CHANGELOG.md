@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+- `EfcptCliDefaults` MSBuild property (#276), **on by default (breaking change)**, so a data-access project matches the `efcpt` CLI with just `<EfcptSqlProj>` + the package reference. Generated files are now written to the project directory as plain `.cs` files (no `.g.cs` rename), `EfcptApplyMsBuildOverrides` defaults to `false`, and files written by the generating build are added to `Compile` exactly once. Explicit project settings still win; not applied with `EfcptMermaidOnly` or `EfcptSplitOutputs`. **Migration:** set `<EfcptCliDefaults>false</EfcptCliDefaults>` to keep the legacy `obj/efcpt/Generated/*.g.cs` layout. See `docs/user-guide/cli-defaults.md`.
 - `EfcptMermaidOnly` MSBuild property and `EfcptGenerateMermaid` target for Mermaid-only generation (#246). When `EfcptMermaidOnly=true`, the regular DbContext/entity generation is replaced by a run that emits only the Mermaid ER diagram (a `.md` file written to `$(EfcptMermaidOutputDir)`, default `$(EfcptGeneratedDir)Mermaid\`); no `.g.cs` files are added to the host project's `Compile` list. Can also be invoked standalone via `dotnet build -t:EfcptGenerateMermaid`.
 
 ## [0.15.47] - 2026-07-07

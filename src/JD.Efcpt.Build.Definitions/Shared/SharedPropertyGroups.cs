@@ -63,4 +63,29 @@ public static class SharedPropertyGroups
         group.Property("EfcptEnabled", "false",
             "'$(EfcptEnabled)'=='true' and '$(DesignTimeBuild)'=='true' and '$(EfcptRunDuringDesignTimeBuild)'!='true'");
     }
+
+    /// <summary>
+    /// EfcptCliDefaults (#276): makes the build behave like running the efcpt CLI in the project
+    /// folder - entities under the project's Models folder as plain .cs files, no MSBuild config
+    /// overrides - unless the project sets the corresponding properties itself.
+    /// </summary>
+    /// <remarks>
+    /// Must live in the targets file (evaluated after the consuming project's own PropertyGroup).
+    /// "User left it alone" is detected by comparing against the stock default captured in props.
+    /// Output is not relocated for EfcptMermaidOnly (its cleanup deletes *.g.cs under the output
+    /// dir) or EfcptSplitOutputs (layout is owned by the split pipeline).
+    /// </remarks>
+    public static void ConfigureCliDefaults(PropsGroupBuilder group)
+    {
+        group.Property("_EfcptCliOutputRelocated", "true",
+            "'$(EfcptCliDefaults)'=='true' and '$(EfcptMermaidOnly)'!='true' and '$(EfcptSplitOutputs)'!='true' and '$(EfcptGeneratedDir)'=='$(_EfcptGeneratedDirDefault)'");
+        group.Property("EfcptGeneratedDir", "$(MSBuildProjectDirectory)\\", "'$(_EfcptCliOutputRelocated)'=='true'");
+        // Templates must keep staging under obj/: staging deletes and recreates <dir>\CodeTemplates.
+        group.Property("_EfcptTemplateStageDir", "$(_EfcptGeneratedDirDefault)", "'$(_EfcptCliOutputRelocated)'=='true'");
+        group.Property("_EfcptTemplateStageDir", "$(EfcptGeneratedDir)", "'$(_EfcptTemplateStageDir)'==''");
+        group.Property("_EfcptCliOverridesDefaulted", "true",
+            "'$(EfcptCliDefaults)'=='true' and '$(EfcptMermaidOnly)'!='true' and '$(EfcptApplyMsBuildOverrides)'==''");
+        group.Property("EfcptApplyMsBuildOverrides", "false", "'$(_EfcptCliOverridesDefaulted)'=='true'");
+        group.Property("EfcptApplyMsBuildOverrides", "true", "'$(EfcptApplyMsBuildOverrides)'==''");
+    }
 }
