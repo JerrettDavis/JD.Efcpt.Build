@@ -4,25 +4,25 @@
     "net10.0": {
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.39, )",
-        "resolved": "1.3.39",
-        "contentHash": "QbrI6ewPpobl/RldTk83Bz75IOWCvU13ZoT+TteF2LUadeHx+vliWtwkuBbQ/6+87cHIEyYv3pKrcLcN2Y2CXQ=="
+        "requested": "[1.3.40, )",
+        "resolved": "1.3.40",
+        "contentHash": "xWkuUYyXBTItxBkRIkKPXo0pzqvN1TK3cB6ufqFZtY4VZeKa+S/QkMxxQ1IkcfaJZd2KvkT3mMal1Wyuw+9+/Q=="
       }
     },
     "net8.0": {
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.39, )",
-        "resolved": "1.3.39",
-        "contentHash": "QbrI6ewPpobl/RldTk83Bz75IOWCvU13ZoT+TteF2LUadeHx+vliWtwkuBbQ/6+87cHIEyYv3pKrcLcN2Y2CXQ=="
+        "requested": "[1.3.40, )",
+        "resolved": "1.3.40",
+        "contentHash": "xWkuUYyXBTItxBkRIkKPXo0pzqvN1TK3cB6ufqFZtY4VZeKa+S/QkMxxQ1IkcfaJZd2KvkT3mMal1Wyuw+9+/Q=="
       }
     },
     "net9.0": {
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.39, )",
-        "resolved": "1.3.39",
-        "contentHash": "QbrI6ewPpobl/RldTk83Bz75IOWCvU13ZoT+TteF2LUadeHx+vliWtwkuBbQ/6+87cHIEyYv3pKrcLcN2Y2CXQ=="
+        "requested": "[1.3.40, )",
+        "resolved": "1.3.40",
+        "contentHash": "xWkuUYyXBTItxBkRIkKPXo0pzqvN1TK3cB6ufqFZtY4VZeKa+S/QkMxxQ1IkcfaJZd2KvkT3mMal1Wyuw+9+/Q=="
       }
     }
   }
