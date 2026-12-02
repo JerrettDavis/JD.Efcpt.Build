@@ -70,7 +70,7 @@ public sealed class DirectDacpacProjectInputsTests
         {
             FileName = TestPaths.DotNetExe,
             Arguments = $"msbuild -t:EfcptUseDirectDacpac -nologo -nodeReuse:false -p:_EfcptTaskAssembly=\"{tasksAssembly}\" " +
-                        "-getProperty:_EfcptResolvedConfig,_EfcptResolvedRenaming,_EfcptResolvedTemplateDir,_EfcptIsUsingDefaultConfig,_EfcptUseConnectionString",
+                        "-getProperty:MSBuildProjectDirectory,_EfcptResolvedConfig,_EfcptResolvedRenaming,_EfcptResolvedTemplateDir,_EfcptIsUsingDefaultConfig,_EfcptUseConnectionString",
             WorkingDirectory = p.Dir,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
@@ -95,7 +95,7 @@ public sealed class DirectDacpacProjectInputsTests
         File.WriteAllText(Path.Combine(p.Dir, "efcpt-config.json"), "{}");
 
         var v = Resolve(p);
-        Assert.Equal(Norm(Path.Combine(p.Dir, "efcpt-config.json")), Norm(v["_EfcptResolvedConfig"]));
+        Assert.Equal(Norm(Path.Combine(v["MSBuildProjectDirectory"], "efcpt-config.json")), Norm(v["_EfcptResolvedConfig"]));
         Assert.Equal("false", v["_EfcptIsUsingDefaultConfig"]);
         Assert.Equal("false", v["_EfcptUseConnectionString"]);
     }
@@ -108,8 +108,8 @@ public sealed class DirectDacpacProjectInputsTests
         Directory.CreateDirectory(Path.Combine(p.Dir, "Template", "CodeTemplates"));
 
         var v = Resolve(p);
-        Assert.Equal(Norm(Path.Combine(p.Dir, "efcpt.renaming.json")), Norm(v["_EfcptResolvedRenaming"]));
-        Assert.Equal(Norm(Path.Combine(p.Dir, "Template")), Norm(v["_EfcptResolvedTemplateDir"]));
+        Assert.Equal(Norm(Path.Combine(v["MSBuildProjectDirectory"], "efcpt.renaming.json")), Norm(v["_EfcptResolvedRenaming"]));
+        Assert.Equal(Norm(Path.Combine(v["MSBuildProjectDirectory"], "Template")), Norm(v["_EfcptResolvedTemplateDir"]));
     }
 
     [Fact]
@@ -120,7 +120,7 @@ public sealed class DirectDacpacProjectInputsTests
         File.WriteAllText(Path.Combine(p.Dir, "custom", "my-config.json"), "{}");
 
         var v = Resolve(p);
-        Assert.Equal(Norm(Path.Combine(p.Dir, "custom", "my-config.json")), Norm(v["_EfcptResolvedConfig"]));
+        Assert.Equal(Norm(Path.Combine(v["MSBuildProjectDirectory"], "custom", "my-config.json")), Norm(v["_EfcptResolvedConfig"]));
         Assert.Equal("false", v["_EfcptIsUsingDefaultConfig"]);
     }
 
