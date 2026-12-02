@@ -6,8 +6,8 @@ using Xunit;
 namespace JD.Efcpt.Build.Tests;
 
 /// <summary>
-/// EfcptCliDefaults (#276): a switch (on by default; EfcptCliDefaults=false restores the legacy layout) that makes the build behave like running the efcpt CLI
-/// in the project folder. These tests prove the property wiring (what the project body can and cannot
+/// EfcptCliDefaults (#276): on by default (EfcptCliDefaults=false is the unambiguous opt-out), makes the build behave
+/// like running the efcpt CLI in the project folder. These tests prove the property wiring (what the project body can and cannot
 /// override) and the Compile de-duplication target without needing a real efcpt tool, by evaluating the
 /// project with `dotnet msbuild -getProperty/-getItem`.
 /// </summary>
@@ -97,7 +97,7 @@ public sealed class CliDefaultsTests
     }
 
     [Fact]
-    public void CliDefaults_is_on_by_default_and_relocates_output_to_project_dir_and_disables_overrides()
+    public void CliDefaults_is_on_by_default_and_relocates_output_to_project_dir()
     {
         using var p = Setup();
         var v = Props(p, "", "EfcptCliDefaults", "EfcptGeneratedDir","EfcptApplyMsBuildOverrides", "_EfcptTemplateStageDir");
@@ -105,7 +105,8 @@ public sealed class CliDefaultsTests
         // Suffix compare: macOS resolves /var -> /private/var, so the full path can differ.
         Assert.EndsWith("/CliDefaultsApp/", Norm(v["EfcptGeneratedDir"]));
         Assert.DoesNotContain("obj/efcpt", Norm(v["EfcptGeneratedDir"]));
-        Assert.Equal("false", v["EfcptApplyMsBuildOverrides"]);
+        // Overrides stay on: derived values are suppressed later (see the staged-config tests below).
+        Assert.Equal("true", v["EfcptApplyMsBuildOverrides"]);
         // Templates must keep staging under obj/ - never in <project>\CodeTemplates.
         Assert.EndsWith(StockGeneratedDir, Norm(v["_EfcptTemplateStageDir"]));
     }
@@ -180,5 +181,89 @@ public sealed class CliDefaultsTests
         // Start "in the future": nothing counts as written by this run, so Legacy must stay removed.
         var items = CompileItems(p, "_EfcptIncludeCliGeneratedFiles", "-p:_EfcptGenStartTicks=3155378975999999999");
         Assert.DoesNotContain(items, i => i.EndsWith("Old.cs", StringComparison.OrdinalIgnoreCase));
+    }
+
+    // ---- Staged-config behavior: a user-owned efcpt-config.json is used as written (like the CLI), while
+    // ---- explicit EfcptConfig* properties still apply. Runs the real tasks, but never the efcpt tool.
+
+    private static readonly string SampleDacpac =
+        Path.Combine(TestPaths.RepoRoot, "samples", "dacpac-zero-config", "Database.dacpac").Replace('\\', '/');
+
+    private const string UserConfig = """
+        {
+          "code-generation": { "use-nullable-reference-types": false },
+          "names": { "dbcontext-name": "MyContext", "root-namespace": "My.Root" },
+          "file-layout": { "output-path": "Models" }
+        }
+        """;
+
+    private static string DefaultsDir =>
+        Path.Combine(TestPaths.RepoRoot, "src", "JD.Efcpt.Build", "defaults").Replace('\\', '/');
+
+    // Direct-EfcptDacpac mode always resolves the shipped default config, and the packed Defaults\ folder only
+    // exists in the nupkg. This target injects the inputs ResolveSqlProjAndInputs would produce in EfcptSqlProj mode.
+    private static JsonElement StageConfig(string bodyProperties, bool userConfig = true)
+    {
+        var p = Setup($"<EfcptDacpac>{SampleDacpac}</EfcptDacpac>{bodyProperties}");
+        try
+        {
+            var config = userConfig
+                ? Path.Combine(p.Dir, "efcpt-config.json").Replace('\\', '/')
+                : DefaultsDir + "/efcpt-config.json";
+            if (userConfig)
+                File.WriteAllText(config, UserConfig);
+            var inject = $"""
+                <Project>
+                  <Target Name="_TestInjectResolvedInputs" AfterTargets="EfcptResolveInputsForDirectDacpac">
+                    <PropertyGroup>
+                      <_EfcptResolvedConfig>{config}</_EfcptResolvedConfig>
+                      <_EfcptResolvedRenaming>{DefaultsDir}/efcpt.renaming.json</_EfcptResolvedRenaming>
+                      <_EfcptResolvedTemplateDir>{DefaultsDir}/Template</_EfcptResolvedTemplateDir>
+                      <_EfcptIsUsingDefaultConfig>{(userConfig ? "false" : "true")}</_EfcptIsUsingDefaultConfig>
+                    </PropertyGroup>
+                  </Target>
+                </Project>
+                """;
+            File.WriteAllText(Path.Combine(p.Dir, "Directory.Build.targets"), inject);
+            Run(p, "-t:EfcptApplyConfigOverrides");
+            var staged = Path.Combine(p.Dir, "obj", "efcpt", "efcpt-config.json");
+            using var doc = JsonDocument.Parse(File.ReadAllText(staged));
+            return doc.RootElement.Clone();
+        }
+        finally { p.Dispose(); }
+    }
+
+    [Fact]
+    public void User_config_is_used_as_written_by_default_even_with_Nullable_enabled()
+    {
+        var cfg = StageConfig("<Nullable>enable</Nullable>");
+        Assert.Equal("MyContext", cfg.GetProperty("names").GetProperty("dbcontext-name").GetString());
+        Assert.Equal("My.Root", cfg.GetProperty("names").GetProperty("root-namespace").GetString());
+        Assert.False(cfg.GetProperty("code-generation").GetProperty("use-nullable-reference-types").GetBoolean());
+    }
+
+    [Fact]
+    public void Explicit_EfcptConfig_properties_still_apply_over_a_user_config()
+    {
+        var cfg = StageConfig("<EfcptConfigDbContextName>Explicit</EfcptConfigDbContextName><EfcptConfigModelNamespace>Explicit.Models</EfcptConfigModelNamespace>");
+        Assert.Equal("Explicit", cfg.GetProperty("names").GetProperty("dbcontext-name").GetString());
+        Assert.Equal("Explicit.Models", cfg.GetProperty("names").GetProperty("model-namespace").GetString());
+        Assert.Equal("My.Root", cfg.GetProperty("names").GetProperty("root-namespace").GetString());
+    }
+
+    [Fact]
+    public void Explicit_EfcptApplyMsBuildOverrides_true_restores_the_legacy_derived_values()
+    {
+        var cfg = StageConfig("<EfcptApplyMsBuildOverrides>true</EfcptApplyMsBuildOverrides><Nullable>enable</Nullable>");
+        Assert.NotEqual("MyContext", cfg.GetProperty("names").GetProperty("dbcontext-name").GetString());
+        Assert.True(cfg.GetProperty("code-generation").GetProperty("use-nullable-reference-types").GetBoolean());
+    }
+
+    [Fact]
+    public void Shipped_default_config_still_gets_its_placeholders_replaced()
+    {
+        var cfg = StageConfig("<Nullable>enable</Nullable>", userConfig: false);
+        Assert.NotEqual("EfcptProject", cfg.GetProperty("names").GetProperty("root-namespace").GetString());
+        Assert.NotEqual("ApplicationDbContext", cfg.GetProperty("names").GetProperty("dbcontext-name").GetString());
     }
 }

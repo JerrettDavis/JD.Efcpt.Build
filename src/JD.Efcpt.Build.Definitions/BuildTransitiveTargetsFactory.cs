@@ -599,12 +599,10 @@ public static class BuildTransitiveTargetsFactory
                     target.PropertyGroup(null, group =>
                     {
                         group.Property("EfcptMermaidOnly", "true");
-                        // EfcptCliDefaults may already have relocated output to the project dir / turned
-                        // overrides off at evaluation time; Mermaid-only must undo both (#276): its cleanup
-                        // deletes *.g.cs under the output dir and it needs the config overrides applied.
+                        // EfcptCliDefaults may already have relocated output to the project dir at evaluation
+                        // time; Mermaid-only must undo that (#276): its cleanup deletes *.g.cs under the output dir.
                         group.Property("EfcptGeneratedDir", "$(_EfcptGeneratedDirDefault)", "'$(_EfcptCliOutputRelocated)' == 'true'");
                         group.Property("_EfcptCliOutputRelocated", "false");
-                        group.Property("EfcptApplyMsBuildOverrides", "true", "'$(_EfcptCliOverridesDefaulted)' == 'true'");
                     });
                 });
                 t.Target("_EfcptGenerateMermaid", target =>
@@ -798,6 +796,35 @@ public static class BuildTransitiveTargetsFactory
                     target.ItemGroup(null, group =>
                     {
                         group.Include("Compile", "@(_EfcptCliNew)");
+                    });
+                });
+                // EfcptCliDefaults (#276): remember whether EfcptConfigDbContextName was set by the user before
+                // EfcptResolveDbContextName overwrites it with the auto-generated name.
+                t.Target("_EfcptCaptureExplicitDbContextName", target =>
+                {
+                    target.BeforeTargets("EfcptResolveDbContextName");
+                    target.Condition("'$(EfcptEnabled)' == 'true' and '$(EfcptConfigDbContextName)' != ''");
+                    target.PropertyGroup(null, group =>
+                    {
+                        group.Property("_EfcptDbContextNameExplicit", "true");
+                    });
+                });
+                // EfcptCliDefaults (#276): with a user-owned efcpt-config.json the config is used as written, like the
+                // CLI. Values that JD.Efcpt.Build *derived* (root namespace from the project name, nullable from
+                // <Nullable>, an auto-generated DbContext name) are dropped; anything the project set explicitly via an
+                // EfcptConfig* property still overrides. Skipped for the shipped default config (its placeholders need
+                // the derived values) and when EfcptApplyMsBuildOverrides was set explicitly (true restores the legacy
+                // behavior, false applies nothing). Runs AfterTargets EfcptStageInputs because the DbContext name is
+                // resolved as a dependency of it, and must precede EfcptApplyConfigOverrides / serialization.
+                t.Target("_EfcptSuppressDerivedOverrides", target =>
+                {
+                    target.AfterTargets("EfcptStageInputs");
+                    target.Condition("'$(EfcptEnabled)' == 'true' and '$(_EfcptIsSqlProject)' != 'true' and '$(_EfcptCliOverridesDefaulted)' == 'true' and '$(_EfcptIsUsingDefaultConfig)' != 'true'");
+                    target.PropertyGroup(null, group =>
+                    {
+                        group.Property("EfcptConfigRootNamespace", "", "'$(_EfcptRootNamespaceDerived)' == 'true' and '$(EfcptConfigRootNamespace)' == '$(_EfcptRootNamespaceStock)'");
+                        group.Property("EfcptConfigUseNullableReferenceTypes", "", "'$(_EfcptNullableDerived)' == 'true' and (('$(EfcptConfigUseNullableReferenceTypes)' == 'true' and ('$(Nullable)' == 'enable' or '$(Nullable)' == 'Enable')) or ('$(EfcptConfigUseNullableReferenceTypes)' == 'false' and '$(Nullable)' != 'enable' and '$(Nullable)' != 'Enable'))");
+                        group.Property("EfcptConfigDbContextName", "", "'$(_EfcptDbContextNameExplicit)' != 'true'");
                     });
                 });
                 t.Target<EfcptIncludeExternalDataTarget>( target =>

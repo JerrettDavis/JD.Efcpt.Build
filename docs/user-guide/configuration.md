@@ -39,8 +39,8 @@ Set these properties in your `.csproj` file or `Directory.Build.props`.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `EfcptCliDefaults` | `true` | Behave like the `efcpt` CLI - generate plain `.cs` files into the project directory and default `EfcptApplyMsBuildOverrides` to `false`. Set `false` for the legacy `obj/efcpt/Generated/*.g.cs` layout. Explicit `EfcptGeneratedDir` / `EfcptApplyMsBuildOverrides` values still win. See [efcpt CLI Defaults](cli-defaults.md). |
-| `EfcptApplyMsBuildOverrides` | `false` (`true` when `EfcptCliDefaults=false`) | Apply the `EfcptConfig*` MSBuild properties on top of `efcpt-config.json`. |
+| `EfcptCliDefaults` | `true` | Behave like the `efcpt` CLI: generate plain `.cs` files into the project directory and use a user-owned `efcpt-config.json` as written (only explicit `EfcptConfig*` properties apply). Set `false` for the legacy `obj/efcpt/Generated/*.g.cs` layout. Explicit `EfcptGeneratedDir` / `EfcptApplyMsBuildOverrides` values still win. See [efcpt CLI Defaults](cli-defaults.md). |
+| `EfcptApplyMsBuildOverrides` | unset | Unset: legacy mode applies every `EfcptConfig*` property; with `EfcptCliDefaults` only explicit ones apply to a user-owned config. `true` applies all (including derived values); `false` applies none. |
 
 ### Mermaid-Only Properties
 

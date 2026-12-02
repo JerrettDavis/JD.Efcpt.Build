@@ -61,8 +61,10 @@
     <EfcptDataProjectOutputSubdir Condition="'$(EfcptDataProjectOutputSubdir)'==''">obj\efcpt\Generated\</EfcptDataProjectOutputSubdir>
     <EfcptExternalDataDir Condition="'$(EfcptExternalDataDir)'==''"></EfcptExternalDataDir>
     <EfcptCliDefaults Condition="'$(EfcptCliDefaults)'==''">true</EfcptCliDefaults>
+    <_EfcptRootNamespaceDerived Condition="'$(EfcptConfigRootNamespace)'==''">true</_EfcptRootNamespaceDerived>
     <EfcptConfigRootNamespace Condition="'$(EfcptConfigRootNamespace)'=='' and '$(RootNamespace)'!=''">$(RootNamespace)</EfcptConfigRootNamespace>
     <EfcptConfigRootNamespace Condition="'$(EfcptConfigRootNamespace)'==''">$(MSBuildProjectName)</EfcptConfigRootNamespace>
+    <_EfcptRootNamespaceStock Condition="'$(_EfcptRootNamespaceDerived)'=='true'">$(EfcptConfigRootNamespace)</_EfcptRootNamespaceStock>
     <EfcptConfigDbContextName Condition="'$(EfcptConfigDbContextName)'==''"></EfcptConfigDbContextName>
     <EfcptConfigDbContextNamespace Condition="'$(EfcptConfigDbContextNamespace)'==''"></EfcptConfigDbContextNamespace>
     <EfcptConfigModelNamespace Condition="'$(EfcptConfigModelNamespace)'==''"></EfcptConfigModelNamespace>

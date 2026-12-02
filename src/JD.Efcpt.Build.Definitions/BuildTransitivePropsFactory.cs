@@ -110,8 +110,12 @@ public static class BuildTransitivePropsFactory
                     // EfcptCliDefaults (#276): "behave like the efcpt CLI" mode, ON by default (breaking
                     // change). Set EfcptCliDefaults=false to keep the legacy obj/efcpt + .g.cs layout.
                     group.Property("EfcptCliDefaults", "true", "'$(EfcptCliDefaults)'==''");
+                    // Marks the root namespace as derived (not user-set) so EfcptCliDefaults can leave a user-owned
+                    // efcpt-config.json alone while still honoring an explicit EfcptConfigRootNamespace (#276).
+                    group.Property("_EfcptRootNamespaceDerived", "true", "'$(EfcptConfigRootNamespace)'==''");
                     group.Property<EfcptConfigRootNamespace>( "$(RootNamespace)", "'$(EfcptConfigRootNamespace)'=='' and '$(RootNamespace)'!=''");
                     group.Property<EfcptConfigRootNamespace>( "$(MSBuildProjectName)", "'$(EfcptConfigRootNamespace)'==''");
+                    group.Property("_EfcptRootNamespaceStock", "$(EfcptConfigRootNamespace)", "'$(_EfcptRootNamespaceDerived)'=='true'");
                     group.Property<EfcptConfigDbContextName>( "", "'$(EfcptConfigDbContextName)'==''");
                     group.Property<EfcptConfigDbContextNamespace>( "", "'$(EfcptConfigDbContextNamespace)'==''");
                     group.Property<EfcptConfigModelNamespace>( "", "'$(EfcptConfigModelNamespace)'==''");
