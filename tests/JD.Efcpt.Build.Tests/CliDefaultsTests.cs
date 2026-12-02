@@ -197,6 +197,20 @@ public sealed class CliDefaultsTests
         }
         """;
 
+    // The targets fall back to ..\..\JD.Efcpt.Build.Tasks\bin\$(Configuration)\... when no packed tasks exist, so run with
+    // whichever configuration actually has the tasks built (CI builds Release, local dev usually Debug).
+    private static string TasksConfiguration()
+    {
+        var bin = Path.Combine(TestPaths.RepoRoot, "src", "JD.Efcpt.Build.Tasks", "bin");
+        foreach (var cfg in new[] { "Release", "Debug" })
+        {
+            var dir = Path.Combine(bin, cfg);
+            if (Directory.Exists(dir) && Directory.GetFiles(dir, "JD.Efcpt.Build.Tasks.dll", SearchOption.AllDirectories).Length > 0)
+                return cfg;
+        }
+        return "Debug";
+    }
+
     private static string DefaultsDir =>
         Path.Combine(TestPaths.RepoRoot, "src", "JD.Efcpt.Build", "defaults").Replace('\\', '/');
 
@@ -225,7 +239,7 @@ public sealed class CliDefaultsTests
                 </Project>
                 """;
             File.WriteAllText(Path.Combine(p.Dir, "Directory.Build.targets"), inject);
-            Run(p, "-t:EfcptApplyConfigOverrides");
+            Run(p, $"-t:EfcptApplyConfigOverrides -p:Configuration={TasksConfiguration()}");
             var staged = Path.Combine(p.Dir, "obj", "efcpt", "efcpt-config.json");
             using var doc = JsonDocument.Parse(File.ReadAllText(staged));
             return doc.RootElement.Clone();
