@@ -1,1 +1,3 @@
 #nullable enable
+JD.Efcpt.Build.Tasks.ResolveSqlProjAndInputs.DacpacPath.get -> string!
+JD.Efcpt.Build.Tasks.ResolveSqlProjAndInputs.DacpacPath.set -> void

@@ -236,6 +236,8 @@ If you have a pre-built DACPAC file, you can point to it directly:
 
 When `EfcptDacpac` is set, the package skips the .sqlproj build step and uses the specified DACPAC directly.
 
+Your project's own `efcpt-config.json`, `efcpt.renaming.json` and `Template` folder are used when present, exactly as they are with a SQL project reference. The shipped defaults are only a fallback.
+
 ### DACPAC Build Configuration
 
 Control how the .sqlproj is built:

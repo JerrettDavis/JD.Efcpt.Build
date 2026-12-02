@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+- With `EfcptDacpac` set, a project's own `efcpt-config.json`, `efcpt.renaming.json` and `Template` folder were ignored and the shipped defaults were always used (#285). They are now resolved the same way as in `EfcptSqlProj` mode (override, project directory, solution directory), with the shipped defaults only as a fallback.
+
 ### Added
 - `EfcptMermaidOnly` MSBuild property and `EfcptGenerateMermaid` target for Mermaid-only generation (#246). When `EfcptMermaidOnly=true`, the regular DbContext/entity generation is replaced by a run that emits only the Mermaid ER diagram (a `.md` file written to `$(EfcptMermaidOutputDir)`, default `$(EfcptGeneratedDir)Mermaid\`); no `.g.cs` files are added to the host project's `Compile` list. Can also be invoked standalone via `dotnet build -t:EfcptGenerateMermaid`.
 

@@ -209,7 +209,9 @@ public static class BuildTransitiveTargetsFactory
                 });
                 t.Target<EfcptResolveInputsTarget>( target =>
                 {
-                    target.Condition("'$(EfcptEnabled)' == 'true' and '$(_EfcptIsSqlProject)' != 'true' and '$(EfcptDacpac)' == ''");
+                    // Also runs when EfcptDacpac is set (a DacpacPath skips SQL project / connection string
+                    // discovery) so the project's own config, renaming and templates are resolved the same way.
+                    target.Condition("'$(EfcptEnabled)' == 'true' and '$(_EfcptIsSqlProject)' != 'true'");
                     target.Task("ResolveSqlProjAndInputs", task =>
                     {
                         task.Param("ProjectFullPath", "$(MSBuildProjectFullPath)");
@@ -223,6 +225,7 @@ public static class BuildTransitiveTargetsFactory
                         task.Param("SolutionDir", "$(EfcptSolutionDir)");
                         task.Param("SolutionPath", "$(EfcptSolutionPath)");
                         task.Param("ProbeSolutionDir", "$(EfcptProbeSolutionDir)");
+                        task.Param("DacpacPath", "$(EfcptDacpac)");
                         task.Param("OutputDir", "$(EfcptOutput)");
                         task.Param("DefaultsRoot", "$(MSBuildThisFileDirectory)Defaults");
                         task.Param("DumpResolvedInputs", "$(EfcptDumpResolvedInputs)");
@@ -260,13 +263,8 @@ public static class BuildTransitiveTargetsFactory
                     target.Condition("'$(EfcptEnabled)' == 'true' and '$(EfcptDacpac)' != ''");
                     target.PropertyGroup(null, group =>
                     {
-                        group.Property("_EfcptResolvedConfig", "$(MSBuildProjectDirectory)\\$(EfcptConfig)");
-                        group.Property("_EfcptResolvedConfig", "$(MSBuildThisFileDirectory)Defaults\\efcpt-config.json");
-                        group.Property("_EfcptResolvedRenaming", "$(MSBuildProjectDirectory)\\$(EfcptRenaming)");
-                        group.Property("_EfcptResolvedRenaming", "$(MSBuildThisFileDirectory)Defaults\\efcpt.renaming.json");
-                        group.Property("_EfcptResolvedTemplateDir", "$(MSBuildProjectDirectory)\\$(EfcptTemplateDir)");
-                        group.Property("_EfcptResolvedTemplateDir", "$(MSBuildThisFileDirectory)Defaults\\Template");
-                        group.Property("_EfcptIsUsingDefaultConfig", "true");
+                        // Config / renaming / templates are resolved by EfcptResolveInputs (DirectDacpac mode):
+                        // project files win, the shipped defaults are only a fallback.
                         group.Property("_EfcptUseConnectionString", "false");
                     });
                     target.Task("MakeDir", task =>
