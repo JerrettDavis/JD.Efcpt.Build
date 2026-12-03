@@ -19,11 +19,28 @@ public sealed class CliDefaultsTests
         public void Dispose() => Folder.Dispose();
     }
 
-    private static Project Setup(string bodyProperties = "", string extraBody = "")
+    private static Project Setup(string bodyProperties = "", string extraBody = "", bool includeDefaults = false)
     {
         var folder = new TestFolder();
         var dir = folder.CreateDir("CliDefaultsApp");
-        var root = Path.Combine(TestPaths.RepoRoot, "src", "JD.Efcpt.Build", "buildTransitive").Replace('\\', '/');
+        var sourceRoot = Path.Combine(TestPaths.RepoRoot, "src", "JD.Efcpt.Build");
+        var root = Path.Combine(sourceRoot, "buildTransitive");
+        if (includeDefaults)
+        {
+            var packageRoot = folder.CreateDir("Package");
+            foreach (var name in new[] { "JD.Efcpt.Build.props", "JD.Efcpt.Build.targets" })
+                File.Copy(Path.Combine(root, name), Path.Combine(packageRoot, name));
+
+            var defaults = Path.Combine(sourceRoot, "defaults");
+            foreach (var file in Directory.EnumerateFiles(defaults, "*", SearchOption.AllDirectories))
+            {
+                var destination = Path.Combine(packageRoot, "Defaults", Path.GetRelativePath(defaults, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+                File.Copy(file, destination);
+            }
+            root = packageRoot;
+        }
+        root = root.Replace('\\', '/');
         var csproj = $"""
             <Project Sdk="Microsoft.NET.Sdk">
               <PropertyGroup>
@@ -197,34 +214,13 @@ public sealed class CliDefaultsTests
         }
         """;
 
-    private static string DefaultsDir =>
-        Path.Combine(TestPaths.RepoRoot, "src", "JD.Efcpt.Build", "defaults").Replace('\\', '/');
-
-    // Direct-EfcptDacpac mode always resolves the shipped default config, and the packed Defaults\ folder only
-    // exists in the nupkg. This target injects the inputs ResolveSqlProjAndInputs would produce in EfcptSqlProj mode.
     private static JsonElement StageConfig(string bodyProperties, bool userConfig = true)
     {
-        var p = Setup($"<EfcptDacpac>{SampleDacpac}</EfcptDacpac>{bodyProperties}");
+        var p = Setup($"<EfcptDacpac>{SampleDacpac}</EfcptDacpac>{bodyProperties}", includeDefaults: true);
         try
         {
-            var config = userConfig
-                ? Path.Combine(p.Dir, "efcpt-config.json").Replace('\\', '/')
-                : DefaultsDir + "/efcpt-config.json";
             if (userConfig)
-                File.WriteAllText(config, UserConfig);
-            var inject = $"""
-                <Project>
-                  <Target Name="_TestInjectResolvedInputs" AfterTargets="EfcptResolveInputsForDirectDacpac">
-                    <PropertyGroup>
-                      <_EfcptResolvedConfig>{config}</_EfcptResolvedConfig>
-                      <_EfcptResolvedRenaming>{DefaultsDir}/efcpt.renaming.json</_EfcptResolvedRenaming>
-                      <_EfcptResolvedTemplateDir>{DefaultsDir}/Template</_EfcptResolvedTemplateDir>
-                      <_EfcptIsUsingDefaultConfig>{(userConfig ? "false" : "true")}</_EfcptIsUsingDefaultConfig>
-                    </PropertyGroup>
-                  </Target>
-                </Project>
-                """;
-            File.WriteAllText(Path.Combine(p.Dir, "Directory.Build.targets"), inject);
+                File.WriteAllText(Path.Combine(p.Dir, "efcpt-config.json"), UserConfig);
             var tasksAssembly = typeof(JD.Efcpt.Build.Tasks.ResolveDbContextName).Assembly.Location;
             Run(p, $"-t:EfcptApplyConfigOverrides -p:_EfcptTaskAssembly=\"{tasksAssembly}\"");
             var staged = Path.Combine(p.Dir, "obj", "efcpt", "efcpt-config.json");
