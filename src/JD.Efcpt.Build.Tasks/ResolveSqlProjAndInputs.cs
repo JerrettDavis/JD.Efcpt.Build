@@ -223,6 +223,17 @@ public sealed class ResolveSqlProjAndInputs : Task
     public string ProbeSolutionDir { get; set; } = "true";
 
     /// <summary>
+    /// Path to a pre-built DACPAC supplied directly (<c>EfcptDacpac</c>).
+    /// </summary>
+    /// <value>
+    /// When non-empty, SQL project and connection-string discovery is skipped (the DACPAC is already known),
+    /// but the configuration, renaming and template inputs are still resolved with the same rules as the SQL
+    /// project mode: override, project directory, solution directory, then the shipped defaults.
+    /// Defaults to an empty string.
+    /// </value>
+    public string DacpacPath { get; set; } = "";
+
+    /// <summary>
     /// Output directory that will receive downstream artifacts.
     /// </summary>
     /// <remarks>
@@ -512,10 +523,12 @@ public sealed class ResolveSqlProjAndInputs : Task
     {
         // Step 1: Determine mode using priority-based resolution
         log.Detail("BuildResolutionState: Step 1 - DetermineMode starting");
+        var directDacpac = PathUtils.HasValue(DacpacPath);
         TargetContext? targetContext = null;
         try
         {
-            targetContext = DetermineMode(log);
+            // A direct DACPAC needs neither a SQL project nor a connection string.
+            targetContext = directDacpac ? new TargetContext(false, "", "") : DetermineMode(log);
         }
         catch (Exception ex)
         {
@@ -589,7 +602,11 @@ public sealed class ResolveSqlProjAndInputs : Task
 
         // Step 5: Validate that either connection string or SQL project was resolved
         log.Detail("BuildResolutionState: Step 5 - Validation");
-        if (useConnectionStringMode)
+        if (directDacpac)
+        {
+            log.Detail("BuildResolutionState: DacpacPath set - skipping SQL project / connection string validation");
+        }
+        else if (useConnectionStringMode)
         {
             if (string.IsNullOrWhiteSpace(connectionString))
                 throw new InvalidOperationException(

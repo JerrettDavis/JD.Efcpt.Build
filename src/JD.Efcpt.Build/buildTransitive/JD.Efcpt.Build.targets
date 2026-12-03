@@ -99,8 +99,8 @@
     <Message Text="_EfcptIsSqlProject: $(_EfcptIsSqlProject)" Importance="high" />
     <Message Text="SQL script generation complete. SQL project will build to DACPAC." Importance="high" />
   </Target>
-  <Target Name="EfcptResolveInputs" Condition="'$(EfcptEnabled)' == 'true' and '$(_EfcptIsSqlProject)' != 'true' and '$(EfcptDacpac)' == ''">
-    <ResolveSqlProjAndInputs AutoDetectWarningLevel="$(EfcptAutoDetectWarningLevel)" ConfigOverride="$(EfcptConfig)" Configuration="$(Configuration)" ConnectionStringSourceSearchPaths="@(EfcptConnectionStringSourceSearchPath)" DefaultsRoot="$(MSBuildThisFileDirectory)Defaults" DumpResolvedInputs="$(EfcptDumpResolvedInputs)" EfcptAppConfig="$(EfcptAppConfig)" EfcptAppSettings="$(EfcptAppSettings)" EfcptAwsRegion="$(EfcptAwsRegion)" EfcptAwsSecretId="$(EfcptAwsSecretId)" EfcptAwsSecretJsonKey="$(EfcptAwsSecretJsonKey)" EfcptConnectionString="$(EfcptConnectionString)" EfcptConnectionStringEnvVar="$(EfcptConnectionStringEnvVar)" EfcptConnectionStringName="$(EfcptConnectionStringName)" EfcptConnectionStringSource="$(EfcptConnectionStringSource)" EfcptKeyVaultSecretName="$(EfcptKeyVaultSecretName)" EfcptKeyVaultSecretVersion="$(EfcptKeyVaultSecretVersion)" EfcptKeyVaultUri="$(EfcptKeyVaultUri)" OfflineMode="$(EfcptOfflineMode)" OutputDir="$(EfcptOutput)" ProbeSolutionDir="$(EfcptProbeSolutionDir)" ProjectDirectory="$(MSBuildProjectDirectory)" ProjectFullPath="$(MSBuildProjectFullPath)" ProjectReferences="@(ProjectReference)" RenamingOverride="$(EfcptRenaming)" SolutionDir="$(EfcptSolutionDir)" SolutionPath="$(EfcptSolutionPath)" SqlProjOverride="$(EfcptSqlProj)" TemplateDirOverride="$(EfcptTemplateDir)">
+  <Target Name="EfcptResolveInputs" Condition="'$(EfcptEnabled)' == 'true' and '$(_EfcptIsSqlProject)' != 'true'">
+    <ResolveSqlProjAndInputs AutoDetectWarningLevel="$(EfcptAutoDetectWarningLevel)" ConfigOverride="$(EfcptConfig)" Configuration="$(Configuration)" ConnectionStringSourceSearchPaths="@(EfcptConnectionStringSourceSearchPath)" DacpacPath="$(EfcptDacpac)" DefaultsRoot="$(MSBuildThisFileDirectory)Defaults" DumpResolvedInputs="$(EfcptDumpResolvedInputs)" EfcptAppConfig="$(EfcptAppConfig)" EfcptAppSettings="$(EfcptAppSettings)" EfcptAwsRegion="$(EfcptAwsRegion)" EfcptAwsSecretId="$(EfcptAwsSecretId)" EfcptAwsSecretJsonKey="$(EfcptAwsSecretJsonKey)" EfcptConnectionString="$(EfcptConnectionString)" EfcptConnectionStringEnvVar="$(EfcptConnectionStringEnvVar)" EfcptConnectionStringName="$(EfcptConnectionStringName)" EfcptConnectionStringSource="$(EfcptConnectionStringSource)" EfcptKeyVaultSecretName="$(EfcptKeyVaultSecretName)" EfcptKeyVaultSecretVersion="$(EfcptKeyVaultSecretVersion)" EfcptKeyVaultUri="$(EfcptKeyVaultUri)" OfflineMode="$(EfcptOfflineMode)" OutputDir="$(EfcptOutput)" ProbeSolutionDir="$(EfcptProbeSolutionDir)" ProjectDirectory="$(MSBuildProjectDirectory)" ProjectFullPath="$(MSBuildProjectFullPath)" ProjectReferences="@(ProjectReference)" RenamingOverride="$(EfcptRenaming)" SolutionDir="$(EfcptSolutionDir)" SolutionPath="$(EfcptSolutionPath)" SqlProjOverride="$(EfcptSqlProj)" TemplateDirOverride="$(EfcptTemplateDir)">
       <Output TaskParameter="SqlProjPath" PropertyName="_EfcptSqlProj" />
       <Output TaskParameter="ResolvedConfigPath" PropertyName="_EfcptResolvedConfig" />
       <Output TaskParameter="ResolvedRenamingPath" PropertyName="_EfcptResolvedRenaming" />
@@ -112,13 +112,6 @@
   </Target>
   <Target Name="EfcptResolveInputsForDirectDacpac" Condition="'$(EfcptEnabled)' == 'true' and '$(EfcptDacpac)' != ''">
     <PropertyGroup>
-      <_EfcptResolvedConfig>$(MSBuildProjectDirectory)\$(EfcptConfig)</_EfcptResolvedConfig>
-      <_EfcptResolvedConfig>$(MSBuildThisFileDirectory)Defaults\efcpt-config.json</_EfcptResolvedConfig>
-      <_EfcptResolvedRenaming>$(MSBuildProjectDirectory)\$(EfcptRenaming)</_EfcptResolvedRenaming>
-      <_EfcptResolvedRenaming>$(MSBuildThisFileDirectory)Defaults\efcpt.renaming.json</_EfcptResolvedRenaming>
-      <_EfcptResolvedTemplateDir>$(MSBuildProjectDirectory)\$(EfcptTemplateDir)</_EfcptResolvedTemplateDir>
-      <_EfcptResolvedTemplateDir>$(MSBuildThisFileDirectory)Defaults\Template</_EfcptResolvedTemplateDir>
-      <_EfcptIsUsingDefaultConfig>true</_EfcptIsUsingDefaultConfig>
       <_EfcptUseConnectionString>false</_EfcptUseConnectionString>
     </PropertyGroup>
     <MakeDir Directories="$(EfcptOutput)" />
