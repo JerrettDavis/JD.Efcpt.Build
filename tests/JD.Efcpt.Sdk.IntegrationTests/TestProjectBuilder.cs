@@ -74,6 +74,8 @@ public class TestProjectBuilder : IDisposable
         <Nullable>enable</Nullable>
         <!-- Use pre-built DACPAC to avoid ProjectReference issues with SQL projects -->
         <EfcptDacpac>{dacpacPath}</EfcptDacpac>
+        <!-- These tests assert the legacy obj/efcpt/Generated/*.g.cs layout (EfcptCliDefaults now defaults to true, #276) -->
+        <EfcptCliDefaults>false</EfcptCliDefaults>
     </PropertyGroup>
 
     <ItemGroup>
@@ -122,6 +124,8 @@ public class TestProjectBuilder : IDisposable
         <Nullable>enable</Nullable>
         <!-- Use pre-built DACPAC to avoid ProjectReference issues with SQL projects -->
         <EfcptDacpac>{dacpacPath}</EfcptDacpac>
+        <!-- These tests assert the legacy obj/efcpt/Generated/*.g.cs layout (EfcptCliDefaults now defaults to true, #276) -->
+        <EfcptCliDefaults>false</EfcptCliDefaults>
     </PropertyGroup>
 
     <ItemGroup>

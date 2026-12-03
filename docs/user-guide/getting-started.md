@@ -106,18 +106,19 @@ On the first build, the package will:
 3. Run the EF Core Power Tools CLI
 4. Generate DbContext and entity classes
 
-Generated files appear in `obj/efcpt/Generated/`:
+Generated files are written into your project folder as plain `.cs` files, like the `efcpt` CLI
+(see [efcpt CLI Defaults](cli-defaults.md)):
 
 ```
-obj/efcpt/Generated/
-├── YourDbContext.g.cs
+YourProject/
+├── YourDbContext.cs
 └── Models/
-    ├── dbo/
-    │   ├── User.g.cs
-    │   └── Order.g.cs
-    └── sales/
-        └── Customer.g.cs
+    ├── User.cs
+    └── Order.cs
 ```
+
+> **Upgrading from 0.26.x?** Earlier versions generated into `obj/efcpt/Generated/*.g.cs`. Set
+> `<EfcptCliDefaults>false</EfcptCliDefaults>` to keep that layout.
 
 ## Solution Structure
 
@@ -141,7 +142,7 @@ For most projects, no configuration is required. The package uses sensible defau
 
 - Auto-discovers SQL Project in your solution (`.sqlproj` for Microsoft.Build.Sql, `.csproj`/`.fsproj` for MSBuild.Sdk.SqlProj)
 - Uses `efcpt-config.json` if present
-- Generates to `obj/efcpt/Generated/`
+- Generates plain `.cs` files into the project folder (`EfcptCliDefaults`; set it to `false` for `obj/efcpt/Generated/*.g.cs`)
 - Enables nullable reference types
 - Organizes files by database schema
 
@@ -227,7 +228,7 @@ See [Connection String Mode](connection-string-mode.md) for details.
 
 After building, verify that:
 
-1. **Generated files exist**: Check `obj/efcpt/Generated/` for `.g.cs` files
+1. **Generated files exist**: Check the project folder (e.g. `Models\`) for the generated `.cs` files (`obj/efcpt/Generated/` if `EfcptCliDefaults=false`)
 2. **Files compile**: Your project should build without errors
 3. **DbContext is available**: You should be able to use the generated DbContext in your code
 
@@ -296,7 +297,7 @@ On .NET 8 or 9:
 ### No generated files
 
 1. Check build output for errors
-2. Look in `obj/efcpt/Generated/` for files
+2. Look in the project folder (or `obj/efcpt/Generated/` if `EfcptCliDefaults=false`) for files
 3. Enable diagnostic logging: `<EfcptDumpResolvedInputs>true</EfcptDumpResolvedInputs>`
 
 ## Next Steps

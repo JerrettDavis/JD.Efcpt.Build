@@ -347,11 +347,11 @@ public partial class TemplateTests : IDisposable
         buildResult.Success.Should().BeTrue($"Build for {framework} should succeed.\n{buildResult}");
 
         // Verify generated files exist
-        var generatedDir = Path.Combine(_testDirectory, projectName, "obj", "efcpt", "Generated");
+        var generatedDir = Path.Combine(_testDirectory, projectName, "Models");
         Directory.Exists(generatedDir).Should().BeTrue($"Generated directory should exist after {framework} build");
 
         // Verify at least one generated file exists
-        var generatedFiles = Directory.GetFiles(generatedDir, "*.g.cs", SearchOption.AllDirectories);
+        var generatedFiles = Directory.GetFiles(generatedDir, "*.cs", SearchOption.AllDirectories);
         generatedFiles.Should().NotBeEmpty($"Should have generated files for {framework} build");
     }
 

@@ -24,6 +24,9 @@ public static class BuildTransitivePropsFactory
                     // PropertyGroup - too early to see a project-level override of this property.
                     group.Property<EfcptRunDuringDesignTimeBuild>( "false", "'$(EfcptRunDuringDesignTimeBuild)'==''");
                     group.Property<EfcptOutput>( "$(BaseIntermediateOutputPath)efcpt\\", "'$(EfcptOutput)'==''");
+                    // Remembers the stock default so the targets file (evaluated after the project body)
+                    // can tell "user left EfcptGeneratedDir alone" from "user set it" (#276).
+                    group.Property("_EfcptGeneratedDirDefault", "$(EfcptOutput)Generated\\");
                     group.Property<EfcptGeneratedDir>( "$(EfcptOutput)Generated\\", "'$(EfcptGeneratedDir)'==''");
                     group.Property<EfcptSqlProj>( "", "'$(EfcptSqlProj)'==''");
                     group.Property<EfcptDacpac>( "", "'$(EfcptDacpac)'==''");
@@ -101,9 +104,18 @@ public static class BuildTransitivePropsFactory
                     group.Property<EfcptDataProject>( "", "'$(EfcptDataProject)'==''");
                     group.Property<EfcptDataProjectOutputSubdir>( "obj\\efcpt\\Generated\\", "'$(EfcptDataProjectOutputSubdir)'==''");
                     group.Property<EfcptExternalDataDir>( "", "'$(EfcptExternalDataDir)'==''");
-                    group.Property<EfcptApplyMsBuildOverrides>( "true", "'$(EfcptApplyMsBuildOverrides)'==''");
+                    // EfcptApplyMsBuildOverrides is intentionally NOT defaulted here: its default depends on
+                    // EfcptCliDefaults, which the project body sets after this props file. The default
+                    // (true, or false under EfcptCliDefaults) is applied in the targets file (#276).
+                    // EfcptCliDefaults (#276): "behave like the efcpt CLI" mode, ON by default (breaking
+                    // change). Set EfcptCliDefaults=false to keep the legacy obj/efcpt + .g.cs layout.
+                    group.Property("EfcptCliDefaults", "true", "'$(EfcptCliDefaults)'==''");
+                    // Marks the root namespace as derived (not user-set) so EfcptCliDefaults can leave a user-owned
+                    // efcpt-config.json alone while still honoring an explicit EfcptConfigRootNamespace (#276).
+                    group.Property("_EfcptRootNamespaceDerived", "true", "'$(EfcptConfigRootNamespace)'==''");
                     group.Property<EfcptConfigRootNamespace>( "$(RootNamespace)", "'$(EfcptConfigRootNamespace)'=='' and '$(RootNamespace)'!=''");
                     group.Property<EfcptConfigRootNamespace>( "$(MSBuildProjectName)", "'$(EfcptConfigRootNamespace)'==''");
+                    group.Property("_EfcptRootNamespaceStock", "$(EfcptConfigRootNamespace)", "'$(_EfcptRootNamespaceDerived)'=='true'");
                     group.Property<EfcptConfigDbContextName>( "", "'$(EfcptConfigDbContextName)'==''");
                     group.Property<EfcptConfigDbContextNamespace>( "", "'$(EfcptConfigDbContextNamespace)'==''");
                     group.Property<EfcptConfigModelNamespace>( "", "'$(EfcptConfigModelNamespace)'==''");

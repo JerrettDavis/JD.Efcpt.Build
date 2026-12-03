@@ -38,3 +38,5 @@
   href: api-reference.md
 - name: Mermaid-Only Generation
   href: mermaid-only.md
+- name: efcpt CLI Defaults
+  href: cli-defaults.md

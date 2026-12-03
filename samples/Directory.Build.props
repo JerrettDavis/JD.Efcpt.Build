@@ -7,5 +7,7 @@
   -->
   <PropertyGroup>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Samples document the obj/efcpt/Generated/*.g.cs layout; EfcptCliDefaults (#276) now defaults to true. -->
+    <EfcptCliDefaults>false</EfcptCliDefaults>
   </PropertyGroup>
 </Project>

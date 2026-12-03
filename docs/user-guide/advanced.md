@@ -124,7 +124,9 @@ Each data project has its own configuration:
 
 ### Changing the Generated Directory
 
-By default, files are generated in `obj/efcpt/Generated/`. To change this:
+By default (`EfcptCliDefaults=true`) files are generated in the project folder. An explicit `EfcptGeneratedDir`
+always wins and keeps the legacy `.g.cs` rename for that directory. With `EfcptCliDefaults=false` the default
+is `obj/efcpt/Generated/`. To change it:
 
 ```xml
 <PropertyGroup>
@@ -354,25 +356,19 @@ Look for `JD.Efcpt.Build` entries in the log.
 
 ### Recommended .gitignore
 
-Add these patterns to your `.gitignore`:
+Generated files are normal source files in your project folder, so they are checked in by default, like
+the `efcpt` CLI. Always ignore the intermediate output:
 
 ```gitignore
-# JD.Efcpt.Build generated files
+# JD.Efcpt.Build intermediate files
 obj/efcpt/
-*.g.cs
 ```
 
-### Checking in Generated Files
+To keep generated code out of source control instead, use the legacy layout
+(`<EfcptCliDefaults>false</EfcptCliDefaults>`) and also ignore `*.g.cs`.
 
-If you need to check in generated files (not recommended), generate to a project directory:
-
-```xml
-<PropertyGroup>
-  <EfcptGeneratedDir>$(MSBuildProjectDirectory)\Generated\</EfcptGeneratedDir>
-</PropertyGroup>
-```
-
-Remove `*.g.cs` from `.gitignore`.
+> `EfcptDetectGeneratedFileChanges` is ignored (forced `false`) when output is in the project folder, because
+> it would otherwise hash `*.g.cs` files under `obj/` and `bin/` and regenerate on every build.
 
 ## Performance Optimization
 
