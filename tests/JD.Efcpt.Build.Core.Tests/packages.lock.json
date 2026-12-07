@@ -20,11 +20,11 @@
       },
       "TinyBDD.Xunit": {
         "type": "Direct",
-        "requested": "[0.19.49, )",
-        "resolved": "0.19.49",
-        "contentHash": "h564QnqMuKXJ/X0hxmEH76/1ZoVOPn2jH4ltgyVMld2OC7nTdlVpBQZRtvcx8W5X58Ls+0HUhBdzFJtFpNxPQA==",
+        "requested": "[0.19.50, )",
+        "resolved": "0.19.50",
+        "contentHash": "Y4HXsx7o6pnFejE+9deJn1hXQKEoz+nnxu/uUSv/50owrWeId18jp3Y/FmiUilezLcpKMW72hh1nugRaOY9lxg==",
         "dependencies": {
-          "TinyBDD": "0.19.49",
+          "TinyBDD": "0.19.50",
           "xunit.abstractions": "2.0.3",
           "xunit.extensibility.core": "2.9.3"
         }
@@ -42,9 +42,9 @@
       },
       "xunit.runner.visualstudio": {
         "type": "Direct",
-        "requested": "[4.0.1, )",
-        "resolved": "4.0.1",
-        "contentHash": "8CoAaZkniVekR1ycJyxn+hOz+6ZQCDPcoIsIs6ujd4WyFcBMlxGNU15Qb8Uxd4iO4UmOuETb0M6vzBbwX/mfLA=="
+        "requested": "[4.0.2, )",
+        "resolved": "4.0.2",
+        "contentHash": "zRaPcOvd5MTEJlYqRVf4J3zgr2yNL/QDUV13hNJAumjHOwEXvAnSBqSoWTkILdFXbWyQ+VJki7eTWoLJwv5AhQ=="
       },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
@@ -79,8 +79,8 @@
       },
       "TinyBDD": {
         "type": "Transitive",
-        "resolved": "0.19.49",
-        "contentHash": "yYuUOWg+T8waRKQVmchaRWQI3DFAdMPEW+kWA1Kdx3LnUKmIUGT+L8TQB8c+pIKOC7VR36Xv1y3PUpqF1bLwnQ==",
+        "resolved": "0.19.50",
+        "contentHash": "4fw04jxusd38qrBvIAWMsNN4ZaiFWlAL7EurBk1F4eXmS58Ri37ZbmW7l/BpgsbAVEbsgGsOrfXnDgwyXWaTLQ==",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "10.0.8",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.8"
@@ -130,7 +130,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -139,9 +139,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.39, )",
-        "resolved": "0.147.39",
-        "contentHash": "IdEt1Z17jgjO45l7JlBt6SLx9N15DEoPeEFB4VgTpFI9sSniiih9qCQFKOtO7TjpoZN4iOD7f8VdJKHc+V0NaA=="
+        "requested": "[0.147.40, )",
+        "resolved": "0.147.40",
+        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",

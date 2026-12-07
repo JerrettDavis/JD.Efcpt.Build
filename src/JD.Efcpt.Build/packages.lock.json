@@ -135,7 +135,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -150,7 +150,7 @@
           "Microsoft.Build.Framework": "[18.12.2, )",
           "Microsoft.Build.Utilities.Core": "[18.12.2, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -180,9 +180,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.39, )",
-        "resolved": "0.147.39",
-        "contentHash": "IdEt1Z17jgjO45l7JlBt6SLx9N15DEoPeEFB4VgTpFI9sSniiih9qCQFKOtO7TjpoZN4iOD7f8VdJKHc+V0NaA=="
+        "requested": "[0.147.40, )",
+        "resolved": "0.147.40",
+        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
@@ -396,7 +396,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -411,7 +411,7 @@
           "Microsoft.Build.Framework": "[18.12.2, )",
           "Microsoft.Build.Utilities.Core": "[18.12.2, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -441,9 +441,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.39, )",
-        "resolved": "0.147.39",
-        "contentHash": "IdEt1Z17jgjO45l7JlBt6SLx9N15DEoPeEFB4VgTpFI9sSniiih9qCQFKOtO7TjpoZN4iOD7f8VdJKHc+V0NaA=="
+        "requested": "[0.147.40, )",
+        "resolved": "0.147.40",
+        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
@@ -658,7 +658,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -673,7 +673,7 @@
           "Microsoft.Build.Framework": "[18.12.2, )",
           "Microsoft.Build.Utilities.Core": "[18.12.2, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.39, )",
+          "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
         }
       },
@@ -703,9 +703,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.39, )",
-        "resolved": "0.147.39",
-        "contentHash": "IdEt1Z17jgjO45l7JlBt6SLx9N15DEoPeEFB4VgTpFI9sSniiih9qCQFKOtO7TjpoZN4iOD7f8VdJKHc+V0NaA=="
+        "requested": "[0.147.40, )",
+        "resolved": "0.147.40",
+        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
