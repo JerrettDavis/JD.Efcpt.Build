@@ -10,9 +10,9 @@
       },
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.40, )",
-        "resolved": "1.3.40",
-        "contentHash": "xWkuUYyXBTItxBkRIkKPXo0pzqvN1TK3cB6ufqFZtY4VZeKa+S/QkMxxQ1IkcfaJZd2KvkT3mMal1Wyuw+9+/Q=="
+        "requested": "[1.3.41, )",
+        "resolved": "1.3.41",
+        "contentHash": "GFjlKN3NPesqPqYmCUteNewi7u4IpghJ+X78yY6X2ilMn3HyqZi+S4RvFrFB2dM1hDyADhIIPfDahGov7o+pFA=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "Direct",
@@ -147,8 +147,8 @@
         "dependencies": {
           "JD.Efcpt.Build.Core": "[1.0.0, )",
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "Microsoft.Build.Framework": "[18.12.2, )",
-          "Microsoft.Build.Utilities.Core": "[18.12.2, )",
+          "Microsoft.Build.Framework": "[18.13.1, )",
+          "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
           "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
@@ -156,27 +156,27 @@
       },
       "Microsoft.Build.Framework": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "+sSdqeFtdZKl7AITUkqirWOfrJPrQJ74wHtiwHoVqaGkTrXie5vELQzGxvgF4b4+p0i09t2KrdT3ml8MOIjFzw==",
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "t5HP+XRk9pQQZGd6yv4AudY8doBhHehBJBz01hr0FC1BY4Qvlx7x+d4zlek4MekfRP2UBC1dvBcg/2/j1KPaIg==",
         "dependencies": {
-          "Microsoft.NET.StringTools": "[18.12.2]"
+          "Microsoft.NET.StringTools": "[18.13.1]"
         }
       },
       "Microsoft.Build.Utilities.Core": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "xaXBe2bF2zpWXoupmplgFFPorBNvuDsUZQdAGrbyLWhVAUBvy6qjEWBvEWUuuYYlauzXAaUseUVARhi9yfiEcw==",
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "LZiKniTUXfQWapRMK4xlt0OR/hb36ear8uzm5dLrw2DJBoWN/WCSTqfg4AQ13V/snroU+zqCxoSMjd+rQdohgA==",
         "dependencies": {
-          "Microsoft.Build.Framework": "[18.12.2]"
+          "Microsoft.Build.Framework": "[18.13.1]"
         }
       },
       "Microsoft.NET.StringTools": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "qw/bBa2GCn4jBm/zCTOxyEGN6xUkd5QeXe119DLMtv+umudhMT1ZT16r/FPz+mqPgQYodaaLVG0CmB/5X8/pqg=="
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "QzkNG8LuG8p2XF3ZLPIkx70EsPs6GDch3d8MP6AH05nITTfYl7+q+8vUTYcne3reqocVrGfJbG66Zj4Sm/FxeA=="
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
@@ -206,9 +206,9 @@
       },
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.40, )",
-        "resolved": "1.3.40",
-        "contentHash": "xWkuUYyXBTItxBkRIkKPXo0pzqvN1TK3cB6ufqFZtY4VZeKa+S/QkMxxQ1IkcfaJZd2KvkT3mMal1Wyuw+9+/Q=="
+        "requested": "[1.3.41, )",
+        "resolved": "1.3.41",
+        "contentHash": "GFjlKN3NPesqPqYmCUteNewi7u4IpghJ+X78yY6X2ilMn3HyqZi+S4RvFrFB2dM1hDyADhIIPfDahGov7o+pFA=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "Direct",
@@ -408,8 +408,8 @@
         "dependencies": {
           "JD.Efcpt.Build.Core": "[1.0.0, )",
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "Microsoft.Build.Framework": "[18.12.2, )",
-          "Microsoft.Build.Utilities.Core": "[18.12.2, )",
+          "Microsoft.Build.Framework": "[18.13.1, )",
+          "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
           "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
@@ -417,27 +417,27 @@
       },
       "Microsoft.Build.Framework": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "+sSdqeFtdZKl7AITUkqirWOfrJPrQJ74wHtiwHoVqaGkTrXie5vELQzGxvgF4b4+p0i09t2KrdT3ml8MOIjFzw==",
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "t5HP+XRk9pQQZGd6yv4AudY8doBhHehBJBz01hr0FC1BY4Qvlx7x+d4zlek4MekfRP2UBC1dvBcg/2/j1KPaIg==",
         "dependencies": {
-          "Microsoft.NET.StringTools": "[18.12.2]"
+          "Microsoft.NET.StringTools": "[18.13.1]"
         }
       },
       "Microsoft.Build.Utilities.Core": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "xaXBe2bF2zpWXoupmplgFFPorBNvuDsUZQdAGrbyLWhVAUBvy6qjEWBvEWUuuYYlauzXAaUseUVARhi9yfiEcw==",
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "LZiKniTUXfQWapRMK4xlt0OR/hb36ear8uzm5dLrw2DJBoWN/WCSTqfg4AQ13V/snroU+zqCxoSMjd+rQdohgA==",
         "dependencies": {
-          "Microsoft.Build.Framework": "[18.12.2]"
+          "Microsoft.Build.Framework": "[18.13.1]"
         }
       },
       "Microsoft.NET.StringTools": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "qw/bBa2GCn4jBm/zCTOxyEGN6xUkd5QeXe119DLMtv+umudhMT1ZT16r/FPz+mqPgQYodaaLVG0CmB/5X8/pqg=="
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "QzkNG8LuG8p2XF3ZLPIkx70EsPs6GDch3d8MP6AH05nITTfYl7+q+8vUTYcne3reqocVrGfJbG66Zj4Sm/FxeA=="
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
@@ -471,9 +471,9 @@
       },
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.40, )",
-        "resolved": "1.3.40",
-        "contentHash": "xWkuUYyXBTItxBkRIkKPXo0pzqvN1TK3cB6ufqFZtY4VZeKa+S/QkMxxQ1IkcfaJZd2KvkT3mMal1Wyuw+9+/Q=="
+        "requested": "[1.3.41, )",
+        "resolved": "1.3.41",
+        "contentHash": "GFjlKN3NPesqPqYmCUteNewi7u4IpghJ+X78yY6X2ilMn3HyqZi+S4RvFrFB2dM1hDyADhIIPfDahGov7o+pFA=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "Direct",
@@ -670,8 +670,8 @@
         "dependencies": {
           "JD.Efcpt.Build.Core": "[1.0.0, )",
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "Microsoft.Build.Framework": "[18.12.2, )",
-          "Microsoft.Build.Utilities.Core": "[18.12.2, )",
+          "Microsoft.Build.Framework": "[18.13.1, )",
+          "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
           "PatternKit.Core": "[0.147.40, )",
           "System.IO.Hashing": "[11.0.0, )"
@@ -679,27 +679,27 @@
       },
       "Microsoft.Build.Framework": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "+sSdqeFtdZKl7AITUkqirWOfrJPrQJ74wHtiwHoVqaGkTrXie5vELQzGxvgF4b4+p0i09t2KrdT3ml8MOIjFzw==",
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "t5HP+XRk9pQQZGd6yv4AudY8doBhHehBJBz01hr0FC1BY4Qvlx7x+d4zlek4MekfRP2UBC1dvBcg/2/j1KPaIg==",
         "dependencies": {
-          "Microsoft.NET.StringTools": "[18.12.2]"
+          "Microsoft.NET.StringTools": "[18.13.1]"
         }
       },
       "Microsoft.Build.Utilities.Core": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "xaXBe2bF2zpWXoupmplgFFPorBNvuDsUZQdAGrbyLWhVAUBvy6qjEWBvEWUuuYYlauzXAaUseUVARhi9yfiEcw==",
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "LZiKniTUXfQWapRMK4xlt0OR/hb36ear8uzm5dLrw2DJBoWN/WCSTqfg4AQ13V/snroU+zqCxoSMjd+rQdohgA==",
         "dependencies": {
-          "Microsoft.Build.Framework": "[18.12.2]"
+          "Microsoft.Build.Framework": "[18.13.1]"
         }
       },
       "Microsoft.NET.StringTools": {
         "type": "CentralTransitive",
-        "requested": "[18.12.2, )",
-        "resolved": "18.12.2",
-        "contentHash": "qw/bBa2GCn4jBm/zCTOxyEGN6xUkd5QeXe119DLMtv+umudhMT1ZT16r/FPz+mqPgQYodaaLVG0CmB/5X8/pqg=="
+        "requested": "[18.13.1, )",
+        "resolved": "18.13.1",
+        "contentHash": "QzkNG8LuG8p2XF3ZLPIkx70EsPs6GDch3d8MP6AH05nITTfYl7+q+8vUTYcne3reqocVrGfJbG66Zj4Sm/FxeA=="
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
