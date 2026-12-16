@@ -343,11 +343,6 @@
         "resolved": "10.0.3",
         "contentHash": "TV62UsrJZPX6gbt3c4WrtXh7bmaDIcMqf9uft1cc4L6gJXOU07hDGEh+bFQh/L2Az0R1WVOkiT66lFqS6G2NmA=="
       },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A=="
-      },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
         "resolved": "18.13.0",
@@ -745,8 +740,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.firebird": {
@@ -785,7 +780,7 @@
         "dependencies": {
           "AWSSDK.Core": "[4.0.101, )",
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "Snowflake.Data": "[6.5.0, )"
+          "Snowflake.Data": "[6.6.0, )"
         }
       },
       "jd.efcpt.build.sqlite": {
@@ -803,8 +798,8 @@
           "Microsoft.Build.Framework": "[18.13.1, )",
           "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.testprovider": {
@@ -818,6 +813,12 @@
         "requested": "[10.3.4, )",
         "resolved": "10.3.4",
         "contentHash": "lmaY+XQvnhPl1YRrY+lzTZPD88YDbllelN5RhFMrzinqSmjWpWZRE0A4AI1L2mPBNAI346Q8MHAvnJjDPd7VnQ=="
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "CentralTransitive",
@@ -877,15 +878,15 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "Snowflake.Data": {
         "type": "CentralTransitive",
-        "requested": "[6.5.0, )",
-        "resolved": "6.5.0",
-        "contentHash": "Ao/ID/9XBJVUsnzcTLA/4Wr3xgLH9KzVXaF5HkdMH3WJSYVRMqUcMpEYy9QLZE4EuelGPuRtJaMOI+7lldUySg==",
+        "requested": "[6.6.0, )",
+        "resolved": "6.6.0",
+        "contentHash": "MhrfKjHOv7iPlWBPgGjw53YAKpIQGo+i2HGiIbUAZsLIMmuOoGLaU08I13nx4uwW8tfoHEggFosWloafSr8nCQ==",
         "dependencies": {
           "AWSSDK.S3": "4.0.101.4",
           "Apache.Arrow": "23.0.0",
@@ -902,9 +903,9 @@
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "CentralTransitive",

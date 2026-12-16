@@ -31,11 +31,6 @@
           "System.Threading.RateLimiting": "10.0.15"
         }
       },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A=="
-      },
       "Microsoft.Data.SqlClient.Extensions.Abstractions": {
         "type": "Transitive",
         "resolved": "8.0.0",
@@ -135,8 +130,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.providers.abstractions": {
@@ -150,9 +145,15 @@
           "Microsoft.Build.Framework": "[18.13.1, )",
           "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
       },
       "Microsoft.Build.Framework": {
         "type": "CentralTransitive",
@@ -180,15 +181,15 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "CentralTransitive",
@@ -227,14 +228,6 @@
           "System.Configuration.ConfigurationManager": "8.0.1",
           "System.Security.Cryptography.Pkcs": "8.0.2",
           "System.Threading.RateLimiting": "8.0.0"
-        }
-      },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A==",
-        "dependencies": {
-          "System.Formats.Asn1": "10.0.15"
         }
       },
       "Microsoft.Data.SqlClient.Extensions.Abstractions": {
@@ -370,8 +363,8 @@
       },
       "System.Formats.Asn1": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "v74r4sIPf6jj80nBIISv4duxjrEvuyAOPQFHb7EePO7elvjfjGsdMpG8lbTm1nG+osyvXLg80A9qsygaTfsjrQ=="
+        "resolved": "10.0.16",
+        "contentHash": "FZ6x92fgHOP4GqR057MnW0iIJUUwPhgCnjZ098JMeZHkQKRTEJlsVTjcLzYpbI8AYbQuJjrb6OT9nNnwGvLKCQ=="
       },
       "System.IdentityModel.Tokens.Jwt": {
         "type": "Transitive",
@@ -396,8 +389,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.providers.abstractions": {
@@ -411,8 +404,17 @@
           "Microsoft.Build.Framework": "[18.13.1, )",
           "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
+        }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA==",
+        "dependencies": {
+          "System.Formats.Asn1": "10.0.16"
         }
       },
       "Microsoft.Build.Framework": {
@@ -441,15 +443,15 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "CentralTransitive",
@@ -493,11 +495,6 @@
           "System.Security.Cryptography.Pkcs": "9.0.21",
           "System.Threading.RateLimiting": "9.0.21"
         }
-      },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A=="
       },
       "Microsoft.Data.SqlClient.Extensions.Abstractions": {
         "type": "Transitive",
@@ -658,8 +655,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.providers.abstractions": {
@@ -673,9 +670,15 @@
           "Microsoft.Build.Framework": "[18.13.1, )",
           "Microsoft.Build.Utilities.Core": "[18.13.1, )",
           "Microsoft.Data.SqlClient": "[6.1.4, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
       },
       "Microsoft.Build.Framework": {
         "type": "CentralTransitive",
@@ -703,15 +706,15 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "CentralTransitive",
