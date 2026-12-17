@@ -30,9 +30,9 @@
       },
       "Snowflake.Data": {
         "type": "Direct",
-        "requested": "[6.5.0, )",
-        "resolved": "6.5.0",
-        "contentHash": "Ao/ID/9XBJVUsnzcTLA/4Wr3xgLH9KzVXaF5HkdMH3WJSYVRMqUcMpEYy9QLZE4EuelGPuRtJaMOI+7lldUySg==",
+        "requested": "[6.6.0, )",
+        "resolved": "6.6.0",
+        "contentHash": "MhrfKjHOv7iPlWBPgGjw53YAKpIQGo+i2HGiIbUAZsLIMmuOoGLaU08I13nx4uwW8tfoHEggFosWloafSr8nCQ==",
         "dependencies": {
           "AWSSDK.S3": "4.0.101.4",
           "Apache.Arrow": "23.0.0",
@@ -575,9 +575,9 @@
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg==",
         "dependencies": {
           "System.Buffers": "4.6.1",
           "System.Memory": "4.6.3"
@@ -609,9 +609,9 @@
       },
       "Snowflake.Data": {
         "type": "Direct",
-        "requested": "[6.5.0, )",
-        "resolved": "6.5.0",
-        "contentHash": "Ao/ID/9XBJVUsnzcTLA/4Wr3xgLH9KzVXaF5HkdMH3WJSYVRMqUcMpEYy9QLZE4EuelGPuRtJaMOI+7lldUySg==",
+        "requested": "[6.6.0, )",
+        "resolved": "6.6.0",
+        "contentHash": "MhrfKjHOv7iPlWBPgGjw53YAKpIQGo+i2HGiIbUAZsLIMmuOoGLaU08I13nx4uwW8tfoHEggFosWloafSr8nCQ==",
         "dependencies": {
           "AWSSDK.S3": "4.0.101.4",
           "Apache.Arrow": "23.0.0",
@@ -956,9 +956,9 @@
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       }
     },
     "net8.0": {
@@ -970,9 +970,9 @@
       },
       "Snowflake.Data": {
         "type": "Direct",
-        "requested": "[6.5.0, )",
-        "resolved": "6.5.0",
-        "contentHash": "Ao/ID/9XBJVUsnzcTLA/4Wr3xgLH9KzVXaF5HkdMH3WJSYVRMqUcMpEYy9QLZE4EuelGPuRtJaMOI+7lldUySg==",
+        "requested": "[6.6.0, )",
+        "resolved": "6.6.0",
+        "contentHash": "MhrfKjHOv7iPlWBPgGjw53YAKpIQGo+i2HGiIbUAZsLIMmuOoGLaU08I13nx4uwW8tfoHEggFosWloafSr8nCQ==",
         "dependencies": {
           "AWSSDK.S3": "4.0.101.4",
           "Apache.Arrow": "23.0.0",
@@ -1350,9 +1350,9 @@
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       },
       "System.Text.Json": {
         "type": "CentralTransitive",
@@ -1374,9 +1374,9 @@
       },
       "Snowflake.Data": {
         "type": "Direct",
-        "requested": "[6.5.0, )",
-        "resolved": "6.5.0",
-        "contentHash": "Ao/ID/9XBJVUsnzcTLA/4Wr3xgLH9KzVXaF5HkdMH3WJSYVRMqUcMpEYy9QLZE4EuelGPuRtJaMOI+7lldUySg==",
+        "requested": "[6.6.0, )",
+        "resolved": "6.6.0",
+        "contentHash": "MhrfKjHOv7iPlWBPgGjw53YAKpIQGo+i2HGiIbUAZsLIMmuOoGLaU08I13nx4uwW8tfoHEggFosWloafSr8nCQ==",
         "dependencies": {
           "AWSSDK.S3": "4.0.101.4",
           "Apache.Arrow": "23.0.0",
@@ -1746,9 +1746,9 @@
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       },
       "System.Text.Json": {
         "type": "CentralTransitive",
