@@ -4,11 +4,11 @@
     ".NETFramework,Version=v4.7.2": {
       "AWSSDK.SecretsManager": {
         "type": "Direct",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "zsdaZtBWtctdYMsXTc++THkBlrB3cSeDIEUZqRlY1oeqJ0w74r4vihyDFw9XlkCuWHz9Y8P5/8dA96dYlkfp6Q==",
+        "requested": "[4.1.1.6, )",
+        "resolved": "4.1.1.6",
+        "contentHash": "VdCUIwx2pQhrNkAkLBHunFLgjpsLS+4g6TRVhr+noHRAzmkFXF5aszO1goxfhjWLh5JW7RkOjjrw0mM86OxYCg==",
         "dependencies": {
-          "AWSSDK.Core": "[4.1.1.3, 5.0.0)"
+          "AWSSDK.Core": "[4.1.3.1, 5.0.0)"
         }
       },
       "Microsoft.NETFramework.ReferenceAssemblies": {
@@ -64,6 +64,16 @@
         "type": "Transitive",
         "resolved": "4.6.1",
         "contentHash": "N8GXpmiLMtljq7gwvyS+1QvKT/W2J8sNAvx+HVg4NGmsG/H+2k/y9QI23auLJRterrzCiDH+IWAw4V/GPwsMlw=="
+      },
+      "System.Formats.Asn1": {
+        "type": "Transitive",
+        "resolved": "6.0.1",
+        "contentHash": "glgtKqWJpH9GDw0m9I5xFiF6WDIQqi/eZXU6MkMRPzAWEERGGAJh+qztkrlWSDbokQ1jalj5NcBNIvVoSDpSSA==",
+        "dependencies": {
+          "System.Buffers": "4.5.1",
+          "System.Memory": "4.5.4",
+          "System.ValueTuple": "4.5.0"
+        }
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
@@ -122,8 +132,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )",
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )",
           "System.Text.Json": "[10.0.16, )"
         }
       },
@@ -132,12 +142,13 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "3RoXkLV9Fa9We4ZgafbWoBGhYGEeB9XJUWN7Nr0jTgQoJMhI6aIdv1QPZJ849/kl+udW/yiuRjSiA5VrU+S7bw==",
+        "requested": "[4.1.3.1, )",
+        "resolved": "4.1.3.1",
+        "contentHash": "gF3nG2BIMzR/5SHHEyRVjfJ5Gann5X9W69MqAxeJhpNioaLuhl9q54PjJviWcBMullaoYA8pfBAFy6CJfzUFSw==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.0, 5.0.0)",
           "System.Buffers": "4.6.1",
+          "System.Formats.Asn1": "6.0.1",
           "System.IO.Hashing": "11.0.0",
           "System.Memory": "4.6.3",
           "System.Text.Json": "8.0.6"
@@ -145,18 +156,18 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q==",
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg==",
         "dependencies": {
           "System.Buffers": "4.6.1",
           "System.Memory": "4.6.3"
@@ -166,11 +177,11 @@
     "net10.0": {
       "AWSSDK.SecretsManager": {
         "type": "Direct",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "zsdaZtBWtctdYMsXTc++THkBlrB3cSeDIEUZqRlY1oeqJ0w74r4vihyDFw9XlkCuWHz9Y8P5/8dA96dYlkfp6Q==",
+        "requested": "[4.1.1.6, )",
+        "resolved": "4.1.1.6",
+        "contentHash": "VdCUIwx2pQhrNkAkLBHunFLgjpsLS+4g6TRVhr+noHRAzmkFXF5aszO1goxfhjWLh5JW7RkOjjrw0mM86OxYCg==",
         "dependencies": {
-          "AWSSDK.Core": "[4.1.1.3, 5.0.0)"
+          "AWSSDK.Core": "[4.1.3.1, 5.0.0)"
         }
       },
       "AWSSDK.Extensions.Numerics": {
@@ -182,8 +193,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.providers.abstractions": {
@@ -191,9 +202,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "3RoXkLV9Fa9We4ZgafbWoBGhYGEeB9XJUWN7Nr0jTgQoJMhI6aIdv1QPZJ849/kl+udW/yiuRjSiA5VrU+S7bw==",
+        "requested": "[4.1.3.1, )",
+        "resolved": "4.1.3.1",
+        "contentHash": "gF3nG2BIMzR/5SHHEyRVjfJ5Gann5X9W69MqAxeJhpNioaLuhl9q54PjJviWcBMullaoYA8pfBAFy6CJfzUFSw==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.0, 5.0.0)",
           "System.IO.Hashing": "11.0.0"
@@ -201,25 +212,25 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       }
     },
     "net8.0": {
       "AWSSDK.SecretsManager": {
         "type": "Direct",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "zsdaZtBWtctdYMsXTc++THkBlrB3cSeDIEUZqRlY1oeqJ0w74r4vihyDFw9XlkCuWHz9Y8P5/8dA96dYlkfp6Q==",
+        "requested": "[4.1.1.6, )",
+        "resolved": "4.1.1.6",
+        "contentHash": "VdCUIwx2pQhrNkAkLBHunFLgjpsLS+4g6TRVhr+noHRAzmkFXF5aszO1goxfhjWLh5JW7RkOjjrw0mM86OxYCg==",
         "dependencies": {
-          "AWSSDK.Core": "[4.1.1.3, 5.0.0)"
+          "AWSSDK.Core": "[4.1.3.1, 5.0.0)"
         }
       },
       "AWSSDK.Extensions.Numerics": {
@@ -231,8 +242,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.providers.abstractions": {
@@ -240,9 +251,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "3RoXkLV9Fa9We4ZgafbWoBGhYGEeB9XJUWN7Nr0jTgQoJMhI6aIdv1QPZJ849/kl+udW/yiuRjSiA5VrU+S7bw==",
+        "requested": "[4.1.3.1, )",
+        "resolved": "4.1.3.1",
+        "contentHash": "gF3nG2BIMzR/5SHHEyRVjfJ5Gann5X9W69MqAxeJhpNioaLuhl9q54PjJviWcBMullaoYA8pfBAFy6CJfzUFSw==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.0, 5.0.0)",
           "System.IO.Hashing": "11.0.0"
@@ -250,25 +261,25 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       }
     },
     "net9.0": {
       "AWSSDK.SecretsManager": {
         "type": "Direct",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "zsdaZtBWtctdYMsXTc++THkBlrB3cSeDIEUZqRlY1oeqJ0w74r4vihyDFw9XlkCuWHz9Y8P5/8dA96dYlkfp6Q==",
+        "requested": "[4.1.1.6, )",
+        "resolved": "4.1.1.6",
+        "contentHash": "VdCUIwx2pQhrNkAkLBHunFLgjpsLS+4g6TRVhr+noHRAzmkFXF5aszO1goxfhjWLh5JW7RkOjjrw0mM86OxYCg==",
         "dependencies": {
-          "AWSSDK.Core": "[4.1.1.3, 5.0.0)"
+          "AWSSDK.Core": "[4.1.3.1, 5.0.0)"
         }
       },
       "AWSSDK.Extensions.Numerics": {
@@ -280,8 +291,8 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.40, )",
-          "System.IO.Hashing": "[11.0.0, )"
+          "PatternKit.Core": "[0.147.41, )",
+          "System.IO.Hashing": "[11.0.1, )"
         }
       },
       "jd.efcpt.build.providers.abstractions": {
@@ -289,9 +300,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.1.3, )",
-        "resolved": "4.1.1.3",
-        "contentHash": "3RoXkLV9Fa9We4ZgafbWoBGhYGEeB9XJUWN7Nr0jTgQoJMhI6aIdv1QPZJ849/kl+udW/yiuRjSiA5VrU+S7bw==",
+        "requested": "[4.1.3.1, )",
+        "resolved": "4.1.3.1",
+        "contentHash": "gF3nG2BIMzR/5SHHEyRVjfJ5Gann5X9W69MqAxeJhpNioaLuhl9q54PjJviWcBMullaoYA8pfBAFy6CJfzUFSw==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.0, 5.0.0)",
           "System.IO.Hashing": "11.0.0"
@@ -299,15 +310,15 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.40, )",
-        "resolved": "0.147.40",
-        "contentHash": "N3pvcz3I7DhDovNadi+E+TmykgbgbVy0HRqOE5eE84bzCuCn+M5KIvoX207gGPEjiELKqgPEXuD5Ws0Fcsox7Q=="
+        "requested": "[0.147.41, )",
+        "resolved": "0.147.41",
+        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "ES2UAKbqf2VlwjGDGDj3kosrDEJ9BtEQ45MBmNKZ72wXgGsyyuv+FDORkunOYfWgf14PVbSFzLwaOeBgyXZwTg=="
       }
     }
   }
