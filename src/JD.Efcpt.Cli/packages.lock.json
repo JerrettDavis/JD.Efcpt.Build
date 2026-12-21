@@ -31,7 +31,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.41, )",
+          "PatternKit.Core": "[0.147.43, )",
           "System.IO.Hashing": "[11.0.1, )"
         }
       },
@@ -40,9 +40,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.41, )",
-        "resolved": "0.147.41",
-        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
+        "requested": "[0.147.43, )",
+        "resolved": "0.147.43",
+        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
