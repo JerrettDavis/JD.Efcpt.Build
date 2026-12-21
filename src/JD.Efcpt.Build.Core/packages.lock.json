@@ -13,9 +13,9 @@
       },
       "PatternKit.Core": {
         "type": "Direct",
-        "requested": "[0.147.41, )",
-        "resolved": "0.147.41",
-        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw==",
+        "requested": "[0.147.43, )",
+        "resolved": "0.147.43",
+        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
@@ -38,24 +38,24 @@
       },
       "System.Text.Json": {
         "type": "Direct",
-        "requested": "[10.0.16, )",
-        "resolved": "10.0.16",
-        "contentHash": "z6dXhGH77lAOQXKUUmYMlAWXsLAnORVqAMRzrQ8ZluLGw9wVar2UY54GIlvf+Bw8U0ZsjH0pAq1B+SPoguDHJg==",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "kG6MwRvVAzYZyiGYddvC9vqL5FXJva0nGCW69oAsCmWh3zxipvz2QC78o+Z42wH8lSCI4E7vP4Hk9TvhcLmCwA==",
         "dependencies": {
-          "Microsoft.Bcl.AsyncInterfaces": "10.0.16",
+          "Microsoft.Bcl.AsyncInterfaces": "11.0.1",
           "System.Buffers": "4.6.1",
-          "System.IO.Pipelines": "10.0.16",
+          "System.IO.Pipelines": "11.0.1",
           "System.Memory": "4.6.3",
           "System.Runtime.CompilerServices.Unsafe": "6.1.2",
-          "System.Text.Encodings.Web": "10.0.16",
+          "System.Text.Encodings.Web": "11.0.1",
           "System.Threading.Tasks.Extensions": "4.6.3",
           "System.ValueTuple": "4.6.2"
         }
       },
       "Microsoft.Bcl.AsyncInterfaces": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "7Fwh7T05No/iZs7TrNhld6/un77sPV7I5sPW3liBQRtmdEMUGS+tpb6IutuvZ0ylpqBYFvuY/hPCUTswVweFQA==",
+        "resolved": "11.0.1",
+        "contentHash": "Osa6UQkXbcAwUCKOUHQrIA+BhHp3y49IccCEE2ZYLwYbvdpPkIbrafd71Ry1psNLBz4pc729bbX1Gkrz/XVjFw==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
@@ -72,8 +72,8 @@
       },
       "System.IO.Pipelines": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "BLzjlRMGs7R3lNV763TRdjLn1kCJwfhXx8fguyb9h+qF5xBAH8AEDE+6q2I88szqpOK4KTyNOhwjE8yUCoS+Iw==",
+        "resolved": "11.0.1",
+        "contentHash": "feMBVdqRSSusRELiA8eS5GTUUbo3nacQMsqlLteqQ1BLkHoW960jgcW8fSwYr483UWn2QL6cZfpp7FFqmvu1tw==",
         "dependencies": {
           "System.Buffers": "4.6.1",
           "System.Memory": "4.6.3",
@@ -102,8 +102,8 @@
       },
       "System.Text.Encodings.Web": {
         "type": "Transitive",
-        "resolved": "10.0.16",
-        "contentHash": "PgJZu3Gxl8eZu89G3dNHMWe5oxMxyj4k+K+tv4pTLj4CWVaKQS0xbv4aBgm0Z5TdHf1u6Ma/IGCWkdXrWWfbEQ==",
+        "resolved": "11.0.1",
+        "contentHash": "v392Ljqdp5GlxJocaEJ+h0md6vf/7aBhSAYki0rMXw4KzZDkhFT6QdVy8njfdrl8T5Xy48GDa0QB0UTgYYzG8g==",
         "dependencies": {
           "System.Buffers": "4.6.1",
           "System.Memory": "4.6.3",
@@ -136,9 +136,9 @@
       },
       "PatternKit.Core": {
         "type": "Direct",
-        "requested": "[0.147.41, )",
-        "resolved": "0.147.41",
-        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
+        "requested": "[0.147.43, )",
+        "resolved": "0.147.43",
+        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
       },
       "System.IO.Hashing": {
         "type": "Direct",
@@ -153,9 +153,9 @@
     "net8.0": {
       "PatternKit.Core": {
         "type": "Direct",
-        "requested": "[0.147.41, )",
-        "resolved": "0.147.41",
-        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
+        "requested": "[0.147.43, )",
+        "resolved": "0.147.43",
+        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
       },
       "System.IO.Hashing": {
         "type": "Direct",
@@ -170,9 +170,9 @@
     "net9.0": {
       "PatternKit.Core": {
         "type": "Direct",
-        "requested": "[0.147.41, )",
-        "resolved": "0.147.41",
-        "contentHash": "xT6Ag2j+djb2EDzEzEsZA2zRGwquDU7QRgm5+J2FYA046iKDYokLIkqTKovWQxEnApJkuEUxo3gmKeCDSm6iuw=="
+        "requested": "[0.147.43, )",
+        "resolved": "0.147.43",
+        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
       },
       "System.IO.Hashing": {
         "type": "Direct",

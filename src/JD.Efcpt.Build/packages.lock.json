@@ -10,9 +10,9 @@
       },
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.41, )",
-        "resolved": "1.3.41",
-        "contentHash": "GFjlKN3NPesqPqYmCUteNewi7u4IpghJ+X78yY6X2ilMn3HyqZi+S4RvFrFB2dM1hDyADhIIPfDahGov7o+pFA=="
+        "requested": "[1.3.42, )",
+        "resolved": "1.3.42",
+        "contentHash": "Y2YQueewFTrux8vHiUbKmdPwZ7H3Q8C+1wuOfNgXSm4IREphMVjcKUllbUsGBEOuPDiqUtLbl1i6Nj/ZvdqqBg=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "Direct",
@@ -207,9 +207,9 @@
       },
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.41, )",
-        "resolved": "1.3.41",
-        "contentHash": "GFjlKN3NPesqPqYmCUteNewi7u4IpghJ+X78yY6X2ilMn3HyqZi+S4RvFrFB2dM1hDyADhIIPfDahGov7o+pFA=="
+        "requested": "[1.3.42, )",
+        "resolved": "1.3.42",
+        "contentHash": "Y2YQueewFTrux8vHiUbKmdPwZ7H3Q8C+1wuOfNgXSm4IREphMVjcKUllbUsGBEOuPDiqUtLbl1i6Nj/ZvdqqBg=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "Direct",
@@ -473,9 +473,9 @@
       },
       "JD.MSBuild.Fluent": {
         "type": "Direct",
-        "requested": "[1.3.41, )",
-        "resolved": "1.3.41",
-        "contentHash": "GFjlKN3NPesqPqYmCUteNewi7u4IpghJ+X78yY6X2ilMn3HyqZi+S4RvFrFB2dM1hDyADhIIPfDahGov7o+pFA=="
+        "requested": "[1.3.42, )",
+        "resolved": "1.3.42",
+        "contentHash": "Y2YQueewFTrux8vHiUbKmdPwZ7H3Q8C+1wuOfNgXSm4IREphMVjcKUllbUsGBEOuPDiqUtLbl1i6Nj/ZvdqqBg=="
       },
       "Microsoft.Data.SqlClient": {
         "type": "Direct",
