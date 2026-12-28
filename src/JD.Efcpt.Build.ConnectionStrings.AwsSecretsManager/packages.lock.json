@@ -132,7 +132,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.43, )",
+          "PatternKit.Core": "[0.147.44, )",
           "System.IO.Hashing": "[11.0.1, )",
           "System.Text.Json": "[11.0.1, )"
         }
@@ -142,9 +142,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.100.2, )",
-        "resolved": "4.1.100.2",
-        "contentHash": "RFr59X/zFZuhAVDdUOY3O/WKTobh0DYDGwm4XTQojYEMbXKkkdAfIWBXYC60TIRsFJp7GS1cLKErPpRwB/86SQ==",
+        "requested": "[4.1.100.3, )",
+        "resolved": "4.1.100.3",
+        "contentHash": "tt2X1DJ07KJYHZJLZX8hRBYBDubYq9rm41SZco+yZT5IeLHL3ucAT6CG24TG80nyMb/Y/G1Mti6DxgK2hgVxqg==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.100, 5.0.0)",
           "System.Buffers": "4.6.1",
@@ -156,9 +156,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.43, )",
-        "resolved": "0.147.43",
-        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA==",
+        "requested": "[0.147.44, )",
+        "resolved": "0.147.44",
+        "contentHash": "l7cIVvVlSgQNA4tu30PPiOM5naBatM1KwMuguK3QJUKxZ9culFQF20Rk8mh8ULYnp8Tss0Ms4d6S//duuulTSg==",
         "dependencies": {
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
@@ -193,7 +193,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.43, )",
+          "PatternKit.Core": "[0.147.44, )",
           "System.IO.Hashing": "[11.0.1, )"
         }
       },
@@ -202,9 +202,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.100.2, )",
-        "resolved": "4.1.100.2",
-        "contentHash": "RFr59X/zFZuhAVDdUOY3O/WKTobh0DYDGwm4XTQojYEMbXKkkdAfIWBXYC60TIRsFJp7GS1cLKErPpRwB/86SQ==",
+        "requested": "[4.1.100.3, )",
+        "resolved": "4.1.100.3",
+        "contentHash": "tt2X1DJ07KJYHZJLZX8hRBYBDubYq9rm41SZco+yZT5IeLHL3ucAT6CG24TG80nyMb/Y/G1Mti6DxgK2hgVxqg==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.100, 5.0.0)",
           "System.IO.Hashing": "11.0.0"
@@ -212,9 +212,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.43, )",
-        "resolved": "0.147.43",
-        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
+        "requested": "[0.147.44, )",
+        "resolved": "0.147.44",
+        "contentHash": "l7cIVvVlSgQNA4tu30PPiOM5naBatM1KwMuguK3QJUKxZ9culFQF20Rk8mh8ULYnp8Tss0Ms4d6S//duuulTSg=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
@@ -242,7 +242,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.43, )",
+          "PatternKit.Core": "[0.147.44, )",
           "System.IO.Hashing": "[11.0.1, )"
         }
       },
@@ -251,9 +251,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.100.2, )",
-        "resolved": "4.1.100.2",
-        "contentHash": "RFr59X/zFZuhAVDdUOY3O/WKTobh0DYDGwm4XTQojYEMbXKkkdAfIWBXYC60TIRsFJp7GS1cLKErPpRwB/86SQ==",
+        "requested": "[4.1.100.3, )",
+        "resolved": "4.1.100.3",
+        "contentHash": "tt2X1DJ07KJYHZJLZX8hRBYBDubYq9rm41SZco+yZT5IeLHL3ucAT6CG24TG80nyMb/Y/G1Mti6DxgK2hgVxqg==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.100, 5.0.0)",
           "System.IO.Hashing": "11.0.0"
@@ -261,9 +261,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.43, )",
-        "resolved": "0.147.43",
-        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
+        "requested": "[0.147.44, )",
+        "resolved": "0.147.44",
+        "contentHash": "l7cIVvVlSgQNA4tu30PPiOM5naBatM1KwMuguK3QJUKxZ9culFQF20Rk8mh8ULYnp8Tss0Ms4d6S//duuulTSg=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
@@ -291,7 +291,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.43, )",
+          "PatternKit.Core": "[0.147.44, )",
           "System.IO.Hashing": "[11.0.1, )"
         }
       },
@@ -300,9 +300,9 @@
       },
       "AWSSDK.Core": {
         "type": "CentralTransitive",
-        "requested": "[4.1.100.2, )",
-        "resolved": "4.1.100.2",
-        "contentHash": "RFr59X/zFZuhAVDdUOY3O/WKTobh0DYDGwm4XTQojYEMbXKkkdAfIWBXYC60TIRsFJp7GS1cLKErPpRwB/86SQ==",
+        "requested": "[4.1.100.3, )",
+        "resolved": "4.1.100.3",
+        "contentHash": "tt2X1DJ07KJYHZJLZX8hRBYBDubYq9rm41SZco+yZT5IeLHL3ucAT6CG24TG80nyMb/Y/G1Mti6DxgK2hgVxqg==",
         "dependencies": {
           "AWSSDK.Extensions.Numerics": "[4.1.100, 5.0.0)",
           "System.IO.Hashing": "11.0.0"
@@ -310,9 +310,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.43, )",
-        "resolved": "0.147.43",
-        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
+        "requested": "[0.147.44, )",
+        "resolved": "0.147.44",
+        "contentHash": "l7cIVvVlSgQNA4tu30PPiOM5naBatM1KwMuguK3QJUKxZ9culFQF20Rk8mh8ULYnp8Tss0Ms4d6S//duuulTSg=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",

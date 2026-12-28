@@ -20,11 +20,11 @@
       },
       "TinyBDD.Xunit": {
         "type": "Direct",
-        "requested": "[0.19.52, )",
-        "resolved": "0.19.52",
-        "contentHash": "lywW3tfcsAYt1TPsFiHYcKk66mSgILJ88l8R/i+q3TyPyxcYli6g2FoElitaxRShXiGyhxJZNh+GWi7gc5R0QQ==",
+        "requested": "[0.19.56, )",
+        "resolved": "0.19.56",
+        "contentHash": "9emYp4/C8y32NOyYpExDDoQnrpmZrrR4PYX3pvsxqohjyPMgW3o6TojZ5JIFsXFNF2g63wDzTvCCE631YT579A==",
         "dependencies": {
-          "TinyBDD": "0.19.52",
+          "TinyBDD": "0.19.56",
           "xunit.abstractions": "2.0.3",
           "xunit.extensibility.core": "2.9.3"
         }
@@ -210,8 +210,8 @@
       },
       "TinyBDD": {
         "type": "Transitive",
-        "resolved": "0.19.52",
-        "contentHash": "Z0bVAuueCejJFzaHMWiKNrBOjxXXAQ5Sqq89e94HnffIcJRSLogNgKNAyptdiwfnOZLRXvm1E5pRlLkiqD/3PA==",
+        "resolved": "0.19.56",
+        "contentHash": "pj6ilQhwQsltVDoVF26kDjfz4pUweBV64OTQlZMdEl9LmomJ22lkF9MA/zsZjzXExQyXA08y15UiI4iEpsX2HQ==",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "10.0.8",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.8"
@@ -274,7 +274,7 @@
         "type": "Project",
         "dependencies": {
           "JD.Efcpt.Build.Providers.Abstractions": "[1.0.0, )",
-          "PatternKit.Core": "[0.147.43, )",
+          "PatternKit.Core": "[0.147.44, )",
           "System.IO.Hashing": "[11.0.1, )"
         }
       },
@@ -301,9 +301,9 @@
       },
       "PatternKit.Core": {
         "type": "CentralTransitive",
-        "requested": "[0.147.43, )",
-        "resolved": "0.147.43",
-        "contentHash": "sBuq1+UZSXmP2Bg3r2lSyse8BH8wHQcZ5oy+t0y6CMJuIo/M0nHcBYkgOkZko5eOfKZWJuZcUm/QHCv73srlyA=="
+        "requested": "[0.147.44, )",
+        "resolved": "0.147.44",
+        "contentHash": "l7cIVvVlSgQNA4tu30PPiOM5naBatM1KwMuguK3QJUKxZ9culFQF20Rk8mh8ULYnp8Tss0Ms4d6S//duuulTSg=="
       },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
